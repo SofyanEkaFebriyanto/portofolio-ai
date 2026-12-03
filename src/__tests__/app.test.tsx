@@ -1,0 +1,71 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { App } from '../App';
+
+describe('Full AI Portfolio App Integration', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.location.hash = '';
+    document.documentElement.lang = 'en';
+  });
+
+  it('opens DossierDrawer from ledger, navigates Prev/Next, copies link, and restores focus on Escape', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    render(<App />);
+
+    const triggerBtn = screen.getByRole('button', { name: 'Inspect Dossier: Kantor AI' });
+    triggerBtn.focus();
+    fireEvent.click(triggerBtn);
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(window.location.hash).toBe('#project/kantor-ai');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(window.location.hash).toBe('#project/noir-app');
+    expect(dialog).toHaveTextContent('Noir App');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Dossier Link' }));
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1);
+    });
+    expect(dialog).toHaveTextContent('Dossier link copied to clipboard.');
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(window.location.hash).toBe('');
+    expect(triggerBtn).toHaveFocus();
+  });
+
+  it('toggles language EN -> ID across headings, capabilities, and local prototype notice', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'ID' }));
+
+    expect(document.documentElement.lang).toBe('id');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Sistem AI yang dirancang dari spesifikasi hingga runtime produksi.'
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Buka Dossier: Trading AI: XAUUSD RSI Gatekeeper' })
+    );
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      'Repositori lokal (prototipe privat, tidak dipublikasikan di GitHub).'
+    );
+  });
+
+  it('shows recovery alert when loaded with an invalid #project/<unknown> hash', () => {
+    window.location.hash = '#project/unknown-repo';
+    render(<App />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('unknown-repo');
+    fireEvent.click(screen.getByRole('button', { name: 'View All Systems' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(window.location.hash).toBe('');
+  });
+});
