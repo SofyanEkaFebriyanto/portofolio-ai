@@ -25,10 +25,16 @@ describe('Full AI Portfolio App Integration', () => {
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
     expect(window.location.hash).toBe('#project/kantor-ai');
+    const closeBtn = screen.getByRole('button', { name: 'Close' });
+    expect(closeBtn).toHaveFocus();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    const nextBtn = screen.getByRole('button', { name: 'Next' });
+    nextBtn.focus();
+    fireEvent.click(nextBtn);
     expect(window.location.hash).toBe('#project/noir-app');
     expect(dialog).toHaveTextContent('Noir App');
+    expect(nextBtn).toHaveFocus();
+    expect(closeBtn).not.toHaveFocus();
 
     fireEvent.click(screen.getByRole('button', { name: 'Copy Dossier Link' }));
     await waitFor(() => {

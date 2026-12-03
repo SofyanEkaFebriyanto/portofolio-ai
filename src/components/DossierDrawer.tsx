@@ -25,20 +25,31 @@ export function DossierDrawer({
 }: DossierDrawerProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const isOpen = project !== null;
 
   useEffect(() => {
     setCopyStatus('idle');
   }, [project?.slug]);
 
   useEffect(() => {
-    if (!project) return;
-    closeBtnRef.current?.focus();
+    if (!isOpen) {
+      wasOpenRef.current = false;
+      return;
+    }
+
+    if (!wasOpenRef.current) {
+      closeBtnRef.current?.focus();
+    }
+    wasOpenRef.current = true;
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -70,7 +81,7 @@ export function DossierDrawer({
       document.removeEventListener('keydown', handleEscape);
       panelEl?.removeEventListener('keydown', handleTabTrap);
     };
-  }, [project, onClose]);
+  }, [isOpen]);
 
   if (!project) return null;
 
