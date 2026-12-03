@@ -1,0 +1,72 @@
+:root {
+  /* 1. Primitive Tokens */
+  --raw-obsidian-950: #0b0f14;
+  --raw-obsidian-900: #121820;
+  --raw-obsidian-850: #18202b;
+  --raw-slate-800: #26303d;
+  --raw-slate-600: #5a697b;
+  --raw-slate-550: #657589;
+  --raw-slate-300: #919ca8;
+  --raw-ink-100: #e6edf3;
+  --raw-gold-300: #f0c766;
+  --raw-gold-400: #e8b84b;
+  --raw-gold-600: #b78a1f;
+  --raw-emerald-400: #3fb950;
+  --raw-sky-300: #79c0ff;
+
+  /* 2. Semantic Tokens (WCAG AA Verified) */
+  --bg: var(--raw-obsidian-950);
+  --surface: var(--raw-obsidian-900);
+  --surface-2: var(--raw-obsidian-850);
+  --border: var(--raw-slate-800);
+  --border-strong: var(--raw-slate-600);
+  --border-surface: var(--raw-slate-550);
+  --text: var(--raw-ink-100);
+  --text-muted: var(--raw-slate-300);
+  --gold: var(--raw-gold-400);
+  --gold-hover: var(--raw-gold-300);
+  --gold-dim: var(--raw-gold-600);
+  --ok: var(--raw-emerald-400);
+  --info: var(--raw-sky-300);
+  --scrim: rgba(6, 9, 13, 0.76);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --text-meta: 0.8125rem;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* Radii (deliberate hierarchy, zero pill-everywhere) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-drawer: 10px;
+
+  /* Motion (emil-design-eng curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-ui: 180ms;
+  --dur-drawer-enter: 260ms;
+  --dur-drawer-exit: 200ms;
+
+  /* 3. Component Tokens */
+  --container-max: 1180px;
+  --header-height: 68px;
+  --drawer-width: 680px;
+}
