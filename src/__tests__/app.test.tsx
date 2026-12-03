@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
@@ -18,7 +18,10 @@ describe('Full AI Portfolio App Integration', () => {
 
     render(<App />);
 
-    const triggerBtn = screen.getByRole('button', { name: 'Inspect Dossier: Kantor AI' });
+    const systemsSection = document.getElementById('systems')!;
+    const triggerBtn = within(systemsSection).getByRole('button', {
+      name: 'Inspect Dossier: Kantor AI',
+    });
     triggerBtn.focus();
     fireEvent.click(triggerBtn);
 
@@ -73,5 +76,46 @@ describe('Full AI Portfolio App Integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'View All Systems' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(window.location.hash).toBe('');
+  });
+
+  it('dismisses invalid dossier notice with Dismiss button', () => {
+    window.location.hash = '#project/unknown-repo';
+    render(<App />);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('unknown-repo');
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss notice' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(window.location.hash).toBe('');
+  });
+
+  it('traps Tab and Shift+Tab inside DossierDrawer including when document.body is focused', () => {
+    render(<App />);
+
+    const capabilitiesSection = document.getElementById('capabilities')!;
+    const proofChip = within(capabilitiesSection).getByRole('button', { name: /01 Kantor AI/i });
+    fireEvent.click(proofChip);
+
+    const dialog = screen.getByRole('dialog');
+    const prevBtn = within(dialog).getByRole('button', { name: 'Prev' });
+    const links = within(dialog).getAllByRole('link');
+    const lastFocusable = links[links.length - 1];
+
+    lastFocusable.focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(prevBtn).toHaveFocus();
+
+    prevBtn.focus();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(lastFocusable).toHaveFocus();
+
+    // Simulate clicking non-focusable prose so focus falls back to document.body
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(prevBtn).toHaveFocus();
+
+    (document.activeElement as HTMLElement | null)?.blur();
+    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
+    expect(lastFocusable).toHaveFocus();
   });
 });

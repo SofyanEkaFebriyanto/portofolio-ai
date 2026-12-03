@@ -65,30 +65,37 @@ export function DossierDrawer({
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const active = document.activeElement;
+      if (!panelRef.current.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+      if (event.shiftKey && active === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
       }
     };
 
-    const panelEl = panelRef.current;
     document.addEventListener('keydown', handleEscape);
-    panelEl?.addEventListener('keydown', handleTabTrap);
+    document.addEventListener('keydown', handleTabTrap);
     return () => {
       document.removeEventListener('keydown', handleEscape);
-      panelEl?.removeEventListener('keydown', handleTabTrap);
+      document.removeEventListener('keydown', handleTabTrap);
     };
   }, [isOpen]);
 
   if (!project) return null;
 
   const currentIdx = allProjects.findIndex((item) => item.slug === project.slug);
-  const prevProject =
-    allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length];
-  const nextProject = allProjects[(currentIdx + 1) % allProjects.length];
+  const hasNav = allProjects.length > 0 && currentIdx !== -1;
+  const prevProject = hasNav
+    ? allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length]
+    : null;
+  const nextProject = hasNav ? allProjects[(currentIdx + 1) % allProjects.length] : null;
   const tone = statusTone(project.status);
 
   const handleCopyLink = async () => {
@@ -126,14 +133,16 @@ export function DossierDrawer({
             <button
               type="button"
               className="btn btn-surface"
-              onClick={() => onSelectProject(prevProject.slug)}
+              disabled={!prevProject}
+              onClick={() => prevProject && onSelectProject(prevProject.slug)}
             >
               {copy.drawerPrev}
             </button>
             <button
               type="button"
               className="btn btn-surface"
-              onClick={() => onSelectProject(nextProject.slug)}
+              disabled={!nextProject}
+              onClick={() => nextProject && onSelectProject(nextProject.slug)}
             >
               {copy.drawerNext}
             </button>
@@ -155,10 +164,14 @@ export function DossierDrawer({
         <div className="drawer-body">
           <div aria-live="polite" aria-atomic="true">
             {copyStatus === 'copied' && (
-              <p className="copy-feedback">{copy.drawerLinkCopied}</p>
+              <p className="copy-feedback" data-tone="ok">
+                {copy.drawerLinkCopied}
+              </p>
             )}
             {copyStatus === 'error' && (
-              <p className="copy-feedback">{copy.drawerLinkCopyError}</p>
+              <p className="copy-feedback" data-tone="info">
+                {copy.drawerLinkCopyError}
+              </p>
             )}
           </div>
 
@@ -187,7 +200,11 @@ export function DossierDrawer({
 
           <div>
             <h3 className="drawer-section-label">{copy.drawerArchitectureLabel}</h3>
-            <ArchitectureDiagram graph={project.graph} title={project.name} />
+            <ArchitectureDiagram
+              graph={project.graph}
+              title={project.name}
+              diagramLabel={copy.architectureDiagramLabel}
+            />
           </div>
 
           <div>

@@ -38,6 +38,11 @@ export function App() {
     }
   }, [closeProject]);
 
+  const handleViewAllSystems = useCallback(() => {
+    dismissInvalidSlug();
+    document.getElementById('systems')?.scrollIntoView?.({ behavior: 'smooth' });
+  }, [dismissInvalidSlug]);
+
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -52,12 +57,12 @@ export function App() {
             <InvalidDossierNotice
               invalidSlug={invalidSlug}
               copy={copy}
-              onReset={dismissInvalidSlug}
+              onViewSystems={handleViewAllSystems}
+              onDismiss={dismissInvalidSlug}
             />
           )}
 
           <Hero
-            locale={locale}
             copy={copy}
             projects={PROJECTS}
             activeSlug={activeProject?.slug ?? null}

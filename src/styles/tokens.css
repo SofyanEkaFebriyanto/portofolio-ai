@@ -8,6 +8,7 @@
   --raw-slate-550: #657589;
   --raw-slate-300: #919ca8;
   --raw-ink-100: #e6edf3;
+  --raw-gold-300: #f0c766;
   --raw-gold-400: #e8b84b;
   --raw-gold-600: #b78a1f;
   --raw-emerald-400: #3fb950;
@@ -23,6 +24,7 @@
   --text: var(--raw-ink-100);
   --text-muted: var(--raw-slate-300);
   --gold: var(--raw-gold-400);
+  --gold-hover: var(--raw-gold-300);
   --gold-dim: var(--raw-gold-600);
   --ok: var(--raw-emerald-400);
   --info: var(--raw-sky-300);

@@ -263,7 +263,7 @@ export const PROJECTS: readonly ProjectDossier[] = [
       nodes: [
         { id: 'spark', label: 'Dual Intake', sublabel: 'Top-Down / Bottom-Up', col: 0, row: 0, tone: 'gold' },
         { id: 'router', label: 'Hermes Router', sublabel: '1 Skill = 1 Role', col: 1, row: 0, tone: 'ok' },
-        { id: 'skills', label: '21 Core Skills', sublabel: '/challenge /idea /commission', col: 2, row: 0 },
+        { id: 'skills', label: '21 Core Skills', sublabel: '/idea /challenge /edit', col: 2, row: 0 },
         { id: 'voice', label: 'Brand & Memory', sublabel: '4 Voices + Taste Specs', col: 2, row: 1, tone: 'info' },
         { id: 'out', label: '@catatan.otnay', sublabel: 'Published Literary Output', col: 3, row: 0, tone: 'gold' },
       ],
@@ -383,7 +383,7 @@ export const PROJECTS: readonly ProjectDossier[] = [
     ],
     graph: {
       cols: 4,
-      rows: 2,
+      rows: 1,
       nodes: [
         { id: 'inbox', label: '00 Inbox & Daily', sublabel: 'Session Capture', col: 0, row: 0 },
         { id: 'para', label: '100-300 PARA', sublabel: 'Projects + Decisions', col: 1, row: 0, tone: 'gold' },
@@ -446,7 +446,7 @@ export const PROJECTS: readonly ProjectDossier[] = [
     ],
     graph: {
       cols: 4,
-      rows: 2,
+      rows: 1,
       nodes: [
         { id: 'ui', label: 'Next.js UI', sublabel: 'ID/EN Switcher', col: 0, row: 0, tone: 'info' },
         { id: 'go', label: 'Go Backend', sublabel: 'Agent & Guard', col: 1, row: 0, tone: 'ok' },

@@ -1,8 +1,7 @@
-import type { Locale, ProjectDossier, UiCopy } from '../data/types';
+import type { ProjectDossier, UiCopy } from '../data/types';
 import { EcosystemTopology } from './EcosystemTopology';
 
 interface HeroProps {
-  locale: Locale;
   copy: UiCopy;
   projects: readonly ProjectDossier[];
   activeSlug: string | null;

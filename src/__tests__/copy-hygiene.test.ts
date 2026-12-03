@@ -20,6 +20,14 @@ const BANNED_BUZZWORDS = [
   'tanpa batas',
 ];
 
+const BANNED_GENERIC_CTAS = [
+  'get started',
+  'learn more',
+  'try now',
+  'explore',
+  'discover',
+];
+
 function collectStrings(value: unknown, trail = ''): Array<{ path: string; text: string }> {
   if (typeof value === 'string') {
     return [{ path: trail, text: value }];
@@ -90,5 +98,35 @@ describe('Portfolio data & antislop copy hygiene', () => {
     const enKeys = collectStrings(UI_COPY.en).map((entry) => entry.path).sort();
     const idKeys = collectStrings(UI_COPY.id).map((entry) => entry.path).sort();
     expect(enKeys).toEqual(idKeys);
+  });
+
+  it('has zero banned generic CTA labels and valid capability pillar project slugs', () => {
+    const ctaEntries = [
+      ...collectStrings(UI_COPY, 'UI_COPY'),
+      ...PROJECTS.flatMap((project) =>
+        collectStrings(
+          project.links.map((link) => link.label),
+          `PROJECTS.${project.slug}.links`
+        )
+      ),
+    ];
+
+    for (const { path, text } of ctaEntries) {
+      const normalized = text.trim().toLowerCase();
+      expect(
+        BANNED_GENERIC_CTAS.includes(normalized),
+        `Banned generic CTA "${text}" found at ${path}`
+      ).toBe(false);
+    }
+
+    const validSlugs = new Set(PROJECTS.map((project) => project.slug));
+    for (const pillar of CAPABILITY_PILLARS) {
+      for (const slug of pillar.projectSlugs) {
+        expect(
+          validSlugs.has(slug),
+          `Capability pillar "${pillar.id}" references unknown project slug "${slug}"`
+        ).toBe(true);
+      }
+    }
   });
 });

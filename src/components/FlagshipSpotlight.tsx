@@ -105,6 +105,7 @@ export function FlagshipSpotlight({
               <button
                 type="button"
                 className="btn btn-surface"
+                aria-label={`${copy.inspectDossier}: ${lead.name}`}
                 onClick={(e) => onSelectProject(lead.slug, e.currentTarget)}
               >
                 {copy.inspectDossier}
@@ -132,6 +133,7 @@ export function FlagshipSpotlight({
                     <button
                       type="button"
                       className="btn btn-surface"
+                      aria-label={`${copy.inspectDossier}: ${project.name}`}
                       onClick={(e) => onSelectProject(project.slug, e.currentTarget)}
                     >
                       {copy.inspectDossier}

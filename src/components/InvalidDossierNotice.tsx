@@ -3,10 +3,16 @@ import type { UiCopy } from '../data/types';
 interface InvalidDossierNoticeProps {
   invalidSlug: string;
   copy: UiCopy;
-  onReset: () => void;
+  onViewSystems: () => void;
+  onDismiss: () => void;
 }
 
-export function InvalidDossierNotice({ invalidSlug, copy, onReset }: InvalidDossierNoticeProps) {
+export function InvalidDossierNotice({
+  invalidSlug,
+  copy,
+  onViewSystems,
+  onDismiss,
+}: InvalidDossierNoticeProps) {
   return (
     <div className="container">
       <div className="notice-banner" role="alert">
@@ -15,8 +21,11 @@ export function InvalidDossierNotice({ invalidSlug, copy, onReset }: InvalidDoss
           <code className="mono">{invalidSlug}</code>.
         </div>
         <div className="notice-actions">
-          <button type="button" className="btn btn-primary" onClick={onReset}>
+          <button type="button" className="btn btn-primary" onClick={onViewSystems}>
             {copy.invalidHashReset}
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={onDismiss}>
+            {copy.dismissLabel}
           </button>
         </div>
       </div>

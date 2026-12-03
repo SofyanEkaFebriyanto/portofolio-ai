@@ -9,6 +9,7 @@ describe('useLocale', () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.lang = 'en';
+    document.title = '';
   });
 
   afterEach(() => {
@@ -108,5 +109,16 @@ describe('useDossierHash', () => {
 
     expect(result.current.activeProject?.slug).toBe('otnay-agent');
     expect(result.current.invalidSlug).toBeNull();
+  });
+
+  it('does not strip non-project section hashes when closeProject is called', () => {
+    window.location.hash = '#systems';
+    const { result } = renderHook(() => useDossierHash(PROJECTS));
+
+    act(() => {
+      result.current.closeProject();
+    });
+
+    expect(window.location.hash).toBe('#systems');
   });
 });

@@ -66,6 +66,7 @@ export interface UiCopy {
   metaTitle: string;
   skipToMain: string;
   navAriaLabel: string;
+  langSwitchAriaLabel: string;
   navSystems: string;
   navCapabilities: string;
   navContact: string;
@@ -114,6 +115,7 @@ export interface UiCopy {
   drawerProblemLabel: string;
   drawerSolutionLabel: string;
   drawerArchitectureLabel: string;
+  architectureDiagramLabel: string;
   drawerDecisionsLabel: string;
   drawerStackLabel: string;
   drawerLinksLabel: string;

@@ -39,7 +39,7 @@ export function useDossierHash(projects: readonly ProjectDossier[]) {
   }, [hashSlug, activeProject]);
 
   const clearHash = useCallback(() => {
-    if (window.location.hash) {
+    if (window.location.hash.startsWith(PROJECT_HASH_PREFIX)) {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
     }
     setHashSlug(null);

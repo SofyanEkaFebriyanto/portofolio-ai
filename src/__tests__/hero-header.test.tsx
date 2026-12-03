@@ -26,13 +26,13 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
     expect(document.getElementById('mobile-nav')).not.toBeInTheDocument();
+    expect(menuBtn).toHaveFocus();
   });
 
   it('renders single H1 and interactive topology buttons for all 8 projects', () => {
     const onSelectProject = vi.fn();
     render(
       <Hero
-        locale="en"
         copy={UI_COPY.en}
         projects={PROJECTS}
         activeSlug={null}
@@ -47,13 +47,24 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     expect(onSelectProject).toHaveBeenCalledWith('kantor-ai', kantorNode);
   });
 
-  it('renders accessible role="alert" banner for invalid dossier slug and triggers reset', () => {
-    const onReset = vi.fn();
-    render(<InvalidDossierNotice invalidSlug="ghost-slug" copy={UI_COPY.en} onReset={onReset} />);
+  it('renders accessible role="alert" banner for invalid dossier slug and triggers view systems or dismiss', () => {
+    const onViewSystems = vi.fn();
+    const onDismiss = vi.fn();
+    render(
+      <InvalidDossierNotice
+        invalidSlug="ghost-slug"
+        copy={UI_COPY.en}
+        onViewSystems={onViewSystems}
+        onDismiss={onDismiss}
+      />
+    );
 
     const alert = screen.getByRole('alert');
     expect(alert).toHaveTextContent('ghost-slug');
     fireEvent.click(screen.getByRole('button', { name: UI_COPY.en.invalidHashReset }));
-    expect(onReset).toHaveBeenCalledTimes(1);
+    expect(onViewSystems).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: UI_COPY.en.dismissLabel }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });

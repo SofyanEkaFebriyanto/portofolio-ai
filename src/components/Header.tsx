@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Locale, UiCopy } from '../data/types';
 
 interface HeaderProps {
@@ -9,12 +9,14 @@ interface HeaderProps {
 
 export function Header({ locale, copy, onSetLocale }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
+        menuBtnRef.current?.focus();
       }
     };
     document.addEventListener('keydown', onKeyDown);
@@ -48,7 +50,7 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
             <span>{copy.availabilityShort}</span>
           </div>
 
-          <div className="lang-toggle" role="group" aria-label="Language switch">
+          <div className="lang-toggle" role="group" aria-label={copy.langSwitchAriaLabel}>
             <button
               type="button"
               className="lang-btn"
@@ -68,6 +70,7 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
           </div>
 
           <button
+            ref={menuBtnRef}
             type="button"
             className="mobile-menu-btn"
             aria-expanded={mobileOpen}

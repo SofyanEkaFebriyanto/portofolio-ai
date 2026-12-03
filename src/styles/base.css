@@ -57,8 +57,9 @@ input[type='reset'] {
 /* Skip link */
 .skip-link {
   position: absolute;
-  top: -64px;
+  top: var(--space-3);
   left: var(--space-4);
+  transform: translateY(calc(-100% - var(--space-5)));
   z-index: 200;
   padding: 10px 16px;
   min-height: 44px;
@@ -73,7 +74,7 @@ input[type='reset'] {
 }
 
 .skip-link:focus {
-  top: var(--space-3);
+  transform: translateY(0);
 }
 
 h1,
@@ -173,8 +174,8 @@ input {
     border-color: var(--gold);
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: #f0c766;
-    border-color: #f0c766;
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
   }
   .btn-ghost:hover:not(:disabled),
   .btn-surface:hover:not(:disabled) {

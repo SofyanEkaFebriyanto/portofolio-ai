@@ -26,7 +26,8 @@ export function EcosystemTopology({
   onSelectProject,
 }: EcosystemTopologyProps) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const focusSlug = hoveredSlug ?? activeSlug;
+  const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
+  const focusSlug = hoveredSlug ?? focusedSlug ?? activeSlug;
 
   return (
     <div className="topology-frame">
@@ -107,8 +108,8 @@ export function EcosystemTopology({
               data-active={isActive}
               onMouseEnter={() => setHoveredSlug(project.slug)}
               onMouseLeave={() => setHoveredSlug(null)}
-              onFocus={() => setHoveredSlug(project.slug)}
-              onBlur={() => setHoveredSlug(null)}
+              onFocus={() => setFocusedSlug(project.slug)}
+              onBlur={() => setFocusedSlug(null)}
               onClick={(e) => onSelectProject(project.slug, e.currentTarget)}
             >
               <span>
