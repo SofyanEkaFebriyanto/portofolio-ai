@@ -1,0 +1,59 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { Header } from '../components/Header';
+import { Hero } from '../components/Hero';
+import { InvalidDossierNotice } from '../components/InvalidDossierNotice';
+import { UI_COPY } from '../data/i18n';
+import { PROJECTS } from '../data/projects';
+
+describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
+  it('switches language via EN/ID buttons and toggles labeled mobile Menu with Escape support', () => {
+    const onSetLocale = vi.fn();
+    render(<Header locale="en" copy={UI_COPY.en} onSetLocale={onSetLocale} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'ID' }));
+    expect(onSetLocale).toHaveBeenCalledWith('id');
+
+    const menuBtn = screen.getByRole('button', { name: 'Menu' });
+    expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('mobile-nav')).not.toBeInTheDocument();
+    fireEvent.click(menuBtn);
+    expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
+    const mobileNav = document.getElementById('mobile-nav');
+    expect(mobileNav).toBeInTheDocument();
+    expect(within(mobileNav!).getByRole('link', { name: 'Systems' })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('mobile-nav')).not.toBeInTheDocument();
+  });
+
+  it('renders single H1 and interactive topology buttons for all 8 projects', () => {
+    const onSelectProject = vi.fn();
+    render(
+      <Hero
+        locale="en"
+        copy={UI_COPY.en}
+        projects={PROJECTS}
+        activeSlug={null}
+        onSelectProject={onSelectProject}
+      />
+    );
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getAllByRole('button')).toHaveLength(PROJECTS.length);
+    const kantorNode = screen.getByRole('button', { name: /01.*Kantor AI/i });
+    fireEvent.click(kantorNode);
+    expect(onSelectProject).toHaveBeenCalledWith('kantor-ai', kantorNode);
+  });
+
+  it('renders accessible role="alert" banner for invalid dossier slug and triggers reset', () => {
+    const onReset = vi.fn();
+    render(<InvalidDossierNotice invalidSlug="ghost-slug" copy={UI_COPY.en} onReset={onReset} />);
+
+    const alert = screen.getByRole('alert');
+    expect(alert).toHaveTextContent('ghost-slug');
+    fireEvent.click(screen.getByRole('button', { name: UI_COPY.en.invalidHashReset }));
+    expect(onReset).toHaveBeenCalledTimes(1);
+  });
+});
