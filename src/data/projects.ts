@@ -49,8 +49,8 @@ export const PROJECTS: readonly ProjectDossier[] = [
         kind: 'live',
       },
       {
-        label: { en: 'Kantor AI Landing', id: 'Landing Kantor AI' },
-        url: 'https://tim.sefy.my.id',
+        label: { en: 'Kantor AI v3', id: 'Kantor AI v3' },
+        url: 'https://sefy.my.id/kantorv3/',
         kind: 'live',
       },
       {
@@ -119,6 +119,11 @@ export const PROJECTS: readonly ProjectDossier[] = [
     },
     stack: ['Go', 'Gin', 'WebSocket', 'Flutter', 'SQLite'],
     links: [
+      {
+        label: { en: 'Open Live App', id: 'Buka Noir Live' },
+        url: 'https://noir.sefy.my.id',
+        kind: 'live',
+      },
       {
         label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
         url: 'https://github.com/SofyanEkaFebriyanto/noir-app',

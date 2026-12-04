@@ -97,7 +97,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     menuLabel: 'Menu',
     closeMenuLabel: 'Tutup',
     availabilityShort: 'Tersedia',
-    availabilityFull: 'Available for AI Engineering & Freelance',
+    availabilityFull: 'Tersedia untuk proyek AI Engineering dan freelance',
     heroTitle: 'Sistem AI yang dirancang dari spesifikasi hingga runtime produksi.',
     heroSummary:
       'Dibangun dengan Go, TypeScript, Python, dan Flutter: orkestrasi kantor multi-agent 3D, asisten suara tanpa teks, engine video Remotion deterministik, dan filter trading ML.',
