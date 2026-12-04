@@ -44,11 +44,6 @@ export const PROJECTS: readonly ProjectDossier[] = [
     stack: ['Three.js', 'WebGL', 'Python stdlib', 'TypeScript', 'PixiJS'],
     links: [
       {
-        label: { en: 'Open Live Office', id: 'Buka Kantor Live' },
-        url: 'https://sefy.my.id/kantorv3/',
-        kind: 'live',
-      },
-      {
         label: { en: 'Kantor AI v3', id: 'Kantor AI v3' },
         url: 'https://sefy.my.id/kantorv3/',
         kind: 'live',
