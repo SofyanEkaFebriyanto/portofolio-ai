@@ -10,7 +10,7 @@ interface SystemsLedgerProps {
   onSelectProject: (slug: string, trigger: HTMLElement | null) => void;
 }
 
-const DOMAIN_ORDER: readonly DomainKey[] = ['all', 'agents', 'voice-media', 'ml-infra'];
+const DOMAIN_ORDER: readonly DomainKey[] = ['all', 'hub', 'controlled'];
 
 function statusTone(status: ProjectStatus): 'ok' | 'info' {
   return status === 'live' || status === 'active' ? 'ok' : 'info';
@@ -38,6 +38,7 @@ export function SystemsLedger({
         project.name,
         project.tagline[locale],
         project.roleNote[locale],
+        ...project.coreComponents[locale],
         ...project.stack,
       ]
         .join(' ')
@@ -161,8 +162,15 @@ export function SystemsLedger({
                     <div className="ledger-title-group">
                       <span className="ledger-name">{project.name}</span>
                       <span className="ledger-tagline">{project.tagline[locale]}</span>
-                      {(project.status === 'fork-localization' || project.isLocalOnly) && (
-                        <span className="ledger-role-note">{project.roleNote[locale]}</span>
+                      {(project.controlledByNoirApp || project.status === 'fork-adaptation') && (
+                        <div className="ledger-flags-row">
+                          {project.controlledByNoirApp && (
+                            <span className="controlled-tag">{copy.controlledBadgeLabel}</span>
+                          )}
+                          {project.status === 'fork-adaptation' && (
+                            <span className="ledger-role-note">{project.roleNote[locale]}</span>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
