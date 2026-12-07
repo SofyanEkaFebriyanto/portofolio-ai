@@ -11,7 +11,7 @@ export function Footer({ copy }: FooterProps) {
         <div className="footer-grid">
           <div className="footer-lead">
             <h2 className="footer-heading">{copy.footerTitle}</h2>
-            <p className="section-subtitle">{copy.footerBody}</p>
+            <p className="footer-body">{copy.footerBody}</p>
             <p className="hero-availability">
               <span className="status-dot status-dot-ok" aria-hidden="true" />
               <span>{copy.availabilityFull}</span>
@@ -64,6 +64,17 @@ export function Footer({ copy }: FooterProps) {
             </li>
             <li>
               <a
+                href="https://noir.sefy.my.id"
+                target="_blank"
+                rel="noreferrer"
+                className="footer-link"
+              >
+                <span>{copy.footerLinks.noir}</span>
+                <span className="footer-link-meta">noir.sefy.my.id</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="https://www.instagram.com/fya.n9"
                 target="_blank"
                 rel="noreferrer"
@@ -77,9 +88,8 @@ export function Footer({ copy }: FooterProps) {
         </div>
 
         <div className="footer-bottom">
-          <span>{copy.footerHallmark}</span>
-          <span>© 2026</span>
-          <span>{copy.footerOwnerNote}</span>
+          <span>{copy.footerCopyright}</span>
+          <span>{copy.footerLocation}</span>
         </div>
       </div>
     </footer>

@@ -85,7 +85,7 @@ describe('Portfolio data & antislop copy hygiene', () => {
     }
   });
 
-  it('has valid orthogonal architecture graph references, 3 decisions, core components, and tradeoffs per project', () => {
+  it('has valid orthogonal architecture graph references, 3 decisions, core components, tradeoffs, and preview metadata', () => {
     for (const project of PROJECTS) {
       const nodeMap = new Map(project.graph.nodes.map((n) => [n.id, n]));
       expect(project.decisions.en).toHaveLength(3);
@@ -96,6 +96,12 @@ describe('Portfolio data & antislop copy hygiene', () => {
       expect(project.strengths.id).toHaveLength(3);
       expect(project.limitations.en).toHaveLength(3);
       expect(project.limitations.id).toHaveLength(3);
+
+      if (project.previewImage) {
+        expect(project.previewImage.width).toBeGreaterThan(0);
+        expect(project.previewImage.height).toBeGreaterThan(0);
+        expect(project.previewImage.src).toMatch(/\.webp$/);
+      }
 
       for (const edge of project.graph.edges) {
         const fromNode = nodeMap.get(edge.from);
@@ -117,6 +123,7 @@ describe('Portfolio data & antislop copy hygiene', () => {
     const noirApp = PROJECTS.find((p) => p.slug === 'noir-app');
     expect(noirApp?.domain).toBe('hub');
     expect(noirApp?.controlledByNoirApp).toBe(false);
+    expect(noirApp?.previewImage?.src).toBe('./assets/noir-app-live.webp');
 
     const controlled = PROJECTS.filter((p) => p.domain === 'controlled');
     expect(controlled).toHaveLength(3);
@@ -148,11 +155,11 @@ describe('Portfolio data & antislop copy hygiene', () => {
     expect(enKeys).toEqual(idKeys);
   });
 
-  it('centers portfolio branding on Sofyan Eka Febriyanto and localizes Indonesian availability', () => {
-    expect(UI_COPY.en.heroTitle).toContain('Sofyan Eka Febriyanto');
-    expect(UI_COPY.id.heroTitle).toContain('Sofyan Eka Febriyanto');
-    expect(UI_COPY.en.footerHallmark.startsWith('SOFYAN')).toBe(true);
-    expect(UI_COPY.id.footerHallmark.startsWith('SOFYAN')).toBe(true);
+  it('centers portfolio branding on Sofyan Eka Febriyanto, preserves exact footer copyright, and localizes ID availability', () => {
+    expect(UI_COPY.en.heroTitle).toBe('Sofyan Eka Febriyanto');
+    expect(UI_COPY.id.heroTitle).toBe('Sofyan Eka Febriyanto');
+    expect(UI_COPY.en.footerCopyright).toBe('© 2026 Sofyan Eka Febriyanto. All rights reserved.');
+    expect(UI_COPY.id.footerCopyright).toBe('© 2026 Sofyan Eka Febriyanto. All rights reserved.');
     expect(UI_COPY.id.availabilityFull).toContain('Tersedia');
   });
 

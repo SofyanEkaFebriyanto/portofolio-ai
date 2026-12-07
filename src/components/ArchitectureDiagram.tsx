@@ -7,16 +7,16 @@ interface ArchitectureDiagramProps {
   diagramLabel?: string;
 }
 
-function toneStroke(tone?: 'gold' | 'ok' | 'info' | 'default'): string {
+function toneStroke(tone?: 'accent' | 'ok' | 'info' | 'default'): string {
   switch (tone) {
-    case 'gold':
-      return '#E8B84B';
+    case 'accent':
+      return '#C4390D';
     case 'ok':
-      return '#3FB950';
+      return '#136F3A';
     case 'info':
-      return '#79C0FF';
+      return '#1D4ED8';
     default:
-      return '#657589';
+      return '#78756C';
   }
 }
 
@@ -62,7 +62,7 @@ export function ArchitectureDiagram({
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#657589" />
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#78756C" />
           </marker>
         </defs>
 
@@ -108,7 +108,7 @@ export function ArchitectureDiagram({
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke="#657589"
+              stroke="#78756C"
               strokeWidth="1.5"
               data-bidirectional={edge.bidirectional ? 'true' : 'false'}
               markerStart={edge.bidirectional ? `url(#${markerId})` : undefined}
@@ -127,8 +127,8 @@ export function ArchitectureDiagram({
                 y={pos.y}
                 width={boxW}
                 height={boxH}
-                rx="5"
-                fill="#121820"
+                rx="3"
+                fill="#FFFFFF"
                 stroke={toneStroke(node.tone)}
                 strokeWidth="1.5"
               />
@@ -136,10 +136,10 @@ export function ArchitectureDiagram({
                 x={pos.x + boxW / 2}
                 y={pos.y + 23}
                 textAnchor="middle"
-                fill="#E6EDF3"
+                fill="#141413"
                 fontSize="10.5"
                 fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="Chivo Mono, monospace"
               >
                 {node.label}
               </text>
@@ -148,9 +148,9 @@ export function ArchitectureDiagram({
                   x={pos.x + boxW / 2}
                   y={pos.y + 39}
                   textAnchor="middle"
-                  fill="#919CA8"
+                  fill="#52504A"
                   fontSize="8.5"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="Chivo Mono, monospace"
                 >
                   {node.sublabel}
                 </text>

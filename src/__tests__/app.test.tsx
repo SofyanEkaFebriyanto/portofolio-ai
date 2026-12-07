@@ -9,7 +9,7 @@ describe('Full AI Portfolio App Integration', () => {
     document.documentElement.lang = 'en';
   });
 
-  it('opens DossierDrawer from ledger, shows core components, tradeoffs, bidirectional SVG edge, Prev/Next, copies link, and restores focus on Escape', async () => {
+  it('opens DossierDrawer from ProjectShowcase, shows core components, tradeoffs, bidirectional SVG edge, Prev/Next, copies link, and restores focus on Escape', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
@@ -18,8 +18,8 @@ describe('Full AI Portfolio App Integration', () => {
 
     render(<App />);
 
-    const systemsSection = document.getElementById('systems')!;
-    const triggerBtn = within(systemsSection).getByRole('button', {
+    const workSection = document.getElementById('systems')!;
+    const triggerBtn = within(workSection).getByRole('button', {
       name: 'Inspect Dossier: Noir App',
     });
     triggerBtn.focus();
@@ -57,26 +57,26 @@ describe('Full AI Portfolio App Integration', () => {
     expect(triggerBtn).toHaveFocus();
   });
 
-  it('toggles language EN -> ID across H1, ecosystem tradeoffs, and Noirskala dossier', () => {
+  it('toggles language EN -> ID across Hero, Showcase, Architecture, Footer copyright, and Noirskala dossier', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'ID' }));
 
     expect(document.documentElement.lang).toBe('id');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sofyan Eka Febriyanto');
     expect(
-      screen.getByText(/AI Systems Engineer yang membangun runtime suara/i)
+      screen.getByText(/Membangun agen suara self-hosted/i)
     ).toBeInTheDocument();
     expect(screen.getAllByText('Tersedia untuk AI Engineering & Freelance').length).toBeGreaterThanOrEqual(1);
-    expect(
-      screen.getByRole('heading', { name: 'Cara Keempat Sistem Terhubung' })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Karya Terpilih' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Cara keempat sistem terhubung' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Kelebihan & Kekurangan Ekosistem' })
     ).toBeInTheDocument();
+    expect(screen.getByText('© 2026 Sofyan Eka Febriyanto. All rights reserved.')).toBeInTheDocument();
 
-    const systemsSection = document.getElementById('systems')!;
+    const workSection = document.getElementById('systems')!;
     fireEvent.click(
-      within(systemsSection).getByRole('button', { name: 'Buka Dossier: Noirskala' })
+      within(workSection).getByRole('button', { name: 'Buka Dossier: Noirskala' })
     );
 
     const dialog = screen.getByRole('dialog');
@@ -91,7 +91,7 @@ describe('Full AI Portfolio App Integration', () => {
     render(<App />);
 
     expect(screen.getByRole('alert')).toHaveTextContent('otnay-agent');
-    fireEvent.click(screen.getByRole('button', { name: 'View All Systems' }));
+    fireEvent.click(screen.getByRole('button', { name: 'View Selected Work' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(window.location.hash).toBe('');
   });
@@ -109,9 +109,9 @@ describe('Full AI Portfolio App Integration', () => {
   it('traps Tab and Shift+Tab inside DossierDrawer including when document.body is focused', () => {
     render(<App />);
 
-    const capabilitiesSection = document.getElementById('capabilities')!;
-    const proofChip = within(capabilitiesSection).getByRole('button', { name: /02 Kantor AI/i });
-    fireEvent.click(proofChip);
+    const archSection = document.getElementById('architecture')!;
+    const nodeBtn = within(archSection).getAllByRole('button', { name: /02.*Kantor AI/i })[0];
+    fireEvent.click(nodeBtn);
 
     const dialog = screen.getByRole('dialog');
     const prevBtn = within(dialog).getByRole('button', { name: 'Prev' });
@@ -136,32 +136,32 @@ describe('Full AI Portfolio App Integration', () => {
     expect(lastFocusable).toHaveFocus();
   });
 
-  it('orders Selected Projects before Architecture and opens dossiers from ControlHubSpotlight and CapabilitiesSection', () => {
+  it('orders Selected Work before System Map and Footer, and opens dossiers from SystemArchitecture nodes and disciplines', () => {
     render(<App />);
 
     const systemsSection = document.getElementById('systems')!;
     const architectureSection = document.getElementById('architecture')!;
     expect(
-      Boolean(systemsSection.compareDocumentPosition(architectureSection) & Node.DOCUMENT_POSITION_FOLLOWING)
+      Boolean(
+        systemsSection.compareDocumentPosition(architectureSection) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+      )
     ).toBe(true);
 
-    const spotlightHeading = screen.getByRole('heading', { name: 'How My Systems Connect' });
-    const spotlightSection = spotlightHeading.closest('section')!;
-    fireEvent.click(
-      within(spotlightSection).getByRole('button', {
-        name: 'Inspect Dossier: Noir Studio Content Engine',
-      })
-    );
+    const nodeButtons = within(architectureSection).getAllByRole('button', {
+      name: /03.*Noir Studio Content Engine/i,
+    });
+    fireEvent.click(nodeButtons[0]);
     expect(window.location.hash).toBe('#project/noirstudio-content-engine');
     expect(screen.getByRole('dialog')).toHaveTextContent('Noir Studio Content Engine');
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    const capabilitiesSection = document.getElementById('capabilities')!;
-    fireEvent.click(
-      within(capabilitiesSection).getByRole('button', { name: /04 Noirskala/i })
-    );
+    const skalaButtons = within(architectureSection).getAllByRole('button', {
+      name: /04.*Noirskala/i,
+    });
+    fireEvent.click(skalaButtons[skalaButtons.length - 1]);
     expect(window.location.hash).toBe('#project/noirskala');
     expect(screen.getByRole('dialog')).toHaveTextContent('Noirskala');
   });

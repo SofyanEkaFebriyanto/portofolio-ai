@@ -29,7 +29,8 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
     <header className="site-header" id="top">
       <div className="container header-inner">
         <a href="#top" className="brand-mark">
-          SOFYAN <span className="brand-accent">// AI</span>
+          <span className="brand-dot" aria-hidden="true" />
+          <span>Sofyan Eka Febriyanto</span>
         </a>
 
         <nav className="header-desktop-nav" aria-label={copy.navAriaLabel}>
@@ -39,20 +40,12 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
           <a href="#architecture" className="nav-link">
             {copy.navArchitecture}
           </a>
-          <a href="#capabilities" className="nav-link">
-            {copy.navCapabilities}
-          </a>
           <a href="#contact" className="nav-link">
             {copy.navContact}
           </a>
         </nav>
 
         <div className="header-actions">
-          <div className="availability-chip">
-            <span className="status-dot status-dot-ok" aria-hidden="true" />
-            <span>{copy.availabilityShort}</span>
-          </div>
-
           <div className="lang-toggle" role="group" aria-label={copy.langSwitchAriaLabel}>
             <button
               type="button"
@@ -98,11 +91,6 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
                 <li>
                   <a href="#architecture" className="mobile-nav-link" onClick={closeMenu}>
                     {copy.navArchitecture}
-                  </a>
-                </li>
-                <li>
-                  <a href="#capabilities" className="mobile-nav-link" onClick={closeMenu}>
-                    {copy.navCapabilities}
                   </a>
                 </li>
                 <li>

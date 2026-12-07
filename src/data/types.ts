@@ -14,7 +14,7 @@ export interface ArchitectureNode {
   sublabel?: string;
   col: number;
   row: number;
-  tone?: 'gold' | 'ok' | 'info' | 'default';
+  tone?: 'accent' | 'ok' | 'info' | 'default';
 }
 
 export interface ArchitectureEdge {
@@ -37,6 +37,14 @@ export interface ProjectLink {
   kind: 'live' | 'github';
 }
 
+export interface ProjectPreviewImage {
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  alt: LocalizedText;
+}
+
 export interface ProjectDossier {
   index: string;
   slug: string;
@@ -45,6 +53,7 @@ export interface ProjectDossier {
   status: ProjectStatus;
   isLocalOnly: boolean;
   controlledByNoirApp: boolean;
+  previewImage?: ProjectPreviewImage;
   roleNote: LocalizedText;
   tagline: LocalizedText;
   summary: LocalizedText;
@@ -71,6 +80,13 @@ export interface EcosystemTradeoff {
   limitations: LocalizedList;
 }
 
+export interface HeroSpecBlock {
+  host: string;
+  memory: string;
+  systems: string;
+  stack: string;
+}
+
 export interface UiCopy {
   metaTitle: string;
   skipToMain: string;
@@ -78,57 +94,44 @@ export interface UiCopy {
   langSwitchAriaLabel: string;
   navSystems: string;
   navArchitecture: string;
-  navCapabilities: string;
   navContact: string;
   menuLabel: string;
   closeMenuLabel: string;
-  availabilityShort: string;
+  heroLocation: string;
   availabilityFull: string;
   heroTitle: string;
   heroRole: string;
-  heroSummary: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
+  heroSpecLabels: HeroSpecBlock;
+  heroSpecValues: HeroSpecBlock;
+  workTitle: string;
+  workSubtitle: string;
+  plateComponentsLabel: string;
+  plateStackLabel: string;
+  architectureTitle: string;
+  architectureSubtitle: string;
   topologyTitle: string;
   topologyHint: string;
   topologyHubLabel: string;
   topologyHubSublabel: string;
-  topologyObsidianLabel: string;
-  topologyLanLabel: string;
-  invalidHashTitle: string;
-  invalidHashBodyPrefix: string;
-  invalidHashReset: string;
-  dismissLabel: string;
-  spotlightTitle: string;
-  spotlightSubtitle: string;
-  spotlightComponentsLabel: string;
-  spotlightRoutingLabel: string;
-  spotlightLanLabel: string;
-  spotlightLanDetail: string;
-  spotlightInfraTag: string;
-  controlledBadgeLabel: string;
-  openLiveOffice: string;
-  inspectDossier: string;
-  ledgerTitle: string;
-  ledgerSubtitle: string;
-  domainLabels: Record<DomainKey, string>;
-  searchLabel: string;
-  searchPlaceholder: string;
-  clearSearchLabel: string;
-  countPrefix: string;
-  countMiddle: string;
-  countSuffix: string;
-  emptyStatePrefix: string;
-  emptyStateMiddle: string;
-  resetFiltersLabel: string;
-  statusLabels: Record<ProjectStatus, string>;
-  capabilitiesTitle: string;
-  capabilitiesSubtitle: string;
+  topologyInfraSummary: string;
+  disciplinesTitle: string;
   capabilitiesProofLabel: string;
   ecosystemTradeoffsTitle: string;
   ecosystemTradeoffsSubtitle: string;
   strengthsLabel: string;
   limitationsLabel: string;
+  invalidHashTitle: string;
+  invalidHashBodyPrefix: string;
+  invalidHashReset: string;
+  dismissLabel: string;
+  domainLabels: Record<DomainKey, string>;
+  statusLabels: Record<ProjectStatus, string>;
+  controlledBadgeLabel: string;
+  openLiveOffice: string;
+  openLiveApp: string;
+  inspectDossier: string;
   drawerPrev: string;
   drawerNext: string;
   drawerCopyLink: string;
@@ -153,8 +156,9 @@ export interface UiCopy {
     github: string;
     website: string;
     kantor: string;
+    noir: string;
     instagram: string;
   };
-  footerHallmark: string;
-  footerOwnerNote: string;
+  footerCopyright: string;
+  footerLocation: string;
 }

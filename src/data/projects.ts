@@ -14,6 +14,16 @@ export const PROJECTS: readonly ProjectDossier[] = [
     status: 'active',
     isLocalOnly: false,
     controlledByNoirApp: false,
+    previewImage: {
+      src: './assets/noir-app-live.webp',
+      width: 1280,
+      height: 800,
+      caption: 'LIVE // noir.sefy.my.id',
+      alt: {
+        en: 'Noir App live voice interface showing the listening eye orb and command mode toggle',
+        id: 'Antarmuka suara live Noir App menampilkan orb mata dan tombol mode perintah',
+      },
+    },
     roleNote: {
       en: 'Author & Systems Architect',
       id: 'Penulis & Arsitek Sistem',
@@ -101,12 +111,12 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'voice', label: 'Web + Android', sublabel: 'Full Voice Client', col: 0, row: 0, tone: 'gold' },
+        { id: 'voice', label: 'Web + Android', sublabel: 'Full Voice Client', col: 0, row: 0, tone: 'accent' },
         { id: 'brain', label: 'noir-brain', sublabel: 'Armbian STB HG680P', col: 1, row: 0, tone: 'ok' },
         { id: 'obsidian', label: 'Obsidian Memory', sublabel: 'Local Private Vault', col: 1, row: 1, tone: 'info' },
         { id: 'llm', label: 'LLM Core', sublabel: 'Agent Reasoning', col: 2, row: 0, tone: 'info' },
         { id: 'lan', label: 'LAN Devices', sublabel: 'Home Router Network', col: 3, row: 0, tone: 'default' },
-        { id: 'engines', label: '3 AI Engines', sublabel: 'Kantor, Studio, Skala', col: 2, row: 1, tone: 'gold' },
+        { id: 'engines', label: '3 AI Engines', sublabel: 'Kantor, Studio, Skala', col: 2, row: 1, tone: 'accent' },
       ],
       edges: [
         { from: 'voice', to: 'brain', bidirectional: true },
@@ -125,6 +135,16 @@ export const PROJECTS: readonly ProjectDossier[] = [
     status: 'live',
     isLocalOnly: false,
     controlledByNoirApp: true,
+    previewImage: {
+      src: './assets/kantor-ai-live.webp',
+      width: 1280,
+      height: 800,
+      caption: 'LIVE // sefy.my.id/kantorv3/',
+      alt: {
+        en: 'Kantor AI Command Center showing the 3D isometric office diorama and command dispatcher panel',
+        id: 'Kantor AI Command Center menampilkan diorama kantor 3D isometrik dan panel perintah',
+      },
+    },
     roleNote: {
       en: 'Author & Systems Builder',
       id: 'Penulis & Arsitek Sistem',
@@ -212,10 +232,10 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'cmd', label: 'Noir App / Web', sublabel: 'Voice or NL Command', col: 0, row: 0, tone: 'gold' },
+        { id: 'cmd', label: 'Noir App / Web', sublabel: 'Voice or NL Command', col: 0, row: 0, tone: 'accent' },
         { id: 'llm', label: 'LLM Agency Core', sublabel: '180+ Specialists', col: 1, row: 0, tone: 'ok' },
         { id: 'snap', label: 'State Snapshot', sublabel: 'Division Telemetry', col: 2, row: 0, tone: 'info' },
-        { id: 'office', label: '3D Office UI', sublabel: 'Three.js / WebGL', col: 3, row: 0, tone: 'gold' },
+        { id: 'office', label: '3D Office UI', sublabel: 'Three.js / WebGL', col: 3, row: 0, tone: 'accent' },
         { id: 'pixi', label: 'Director Mode', sublabel: 'PixiJS 9:16 Stage', col: 2, row: 1, tone: 'default' },
       ],
       edges: [
@@ -316,11 +336,11 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'trigger', label: 'Noir App / Brief', sublabel: 'Voice or Spec Input', col: 0, row: 0, tone: 'gold' },
+        { id: 'trigger', label: 'Noir App / Brief', sublabel: 'Voice or Spec Input', col: 0, row: 0, tone: 'accent' },
         { id: 'llm', label: 'LLM Architect', sublabel: 'Brain & Story Spec', col: 1, row: 0, tone: 'ok' },
         { id: 'script', label: 'Script & Visuals', sublabel: 'Naskah + Remotion', col: 2, row: 0, tone: 'default' },
         { id: 'vo', label: 'Voiceover Track', sublabel: 'Narration & Loudness', col: 2, row: 1, tone: 'info' },
-        { id: 'pub', label: 'Mastered Output', sublabel: 'Creator Publish', col: 3, row: 0, tone: 'gold' },
+        { id: 'pub', label: 'Mastered Output', sublabel: 'Creator Publish', col: 3, row: 0, tone: 'accent' },
       ],
       edges: [
         { from: 'trigger', to: 'llm' },
@@ -420,10 +440,10 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'trigger', label: 'Noir App / Scope', sublabel: 'Voice or Web Target', col: 0, row: 0, tone: 'gold' },
+        { id: 'trigger', label: 'Noir App / Scope', sublabel: 'Voice or Web Target', col: 0, row: 0, tone: 'accent' },
         { id: 'llm', label: 'LLM Security Core', sublabel: 'Vibe-Code Audit', col: 1, row: 0, tone: 'ok' },
         { id: 'go', label: 'Go Scan Engine', sublabel: 'ARTEX Guard & Probes', col: 2, row: 0, tone: 'info' },
-        { id: 'graph', label: 'Coverage Graph', sublabel: 'Next.js ID/EN UI', col: 3, row: 0, tone: 'gold' },
+        { id: 'graph', label: 'Coverage Graph', sublabel: 'Next.js ID/EN UI', col: 3, row: 0, tone: 'accent' },
         { id: 'pg', label: 'PostgreSQL', sublabel: 'Findings & Evidence', col: 2, row: 1, tone: 'default' },
       ],
       edges: [

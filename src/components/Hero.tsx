@@ -1,48 +1,63 @@
-import type { ProjectDossier, UiCopy } from '../data/types';
-import { EcosystemTopology } from './EcosystemTopology';
+import type { UiCopy } from '../data/types';
 
 interface HeroProps {
   copy: UiCopy;
-  projects: readonly ProjectDossier[];
-  activeSlug: string | null;
-  onSelectProject: (slug: string, trigger: HTMLElement | null) => void;
 }
 
-export function Hero({ copy, projects, activeSlug, onSelectProject }: HeroProps) {
+export function Hero({ copy }: HeroProps) {
   return (
     <section className="hero-section">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <h1 className="hero-title">{copy.heroTitle}</h1>
-          <p className="hero-role">{copy.heroRole}</p>
-          <p className="hero-summary">{copy.heroSummary}</p>
-
-          <p className="hero-availability">
+      <div className="container">
+        <div className="hero-strip">
+          <span>{copy.heroLocation}</span>
+          <span className="hero-availability">
             <span className="status-dot status-dot-ok" aria-hidden="true" />
             <span>{copy.availabilityFull}</span>
-          </p>
-
-          <div className="hero-cta-row">
-            <a href="#systems" className="btn btn-primary">
-              {copy.heroPrimaryCta}
-            </a>
-            <a
-              href="https://github.com/SofyanEkaFebriyanto"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost"
-            >
-              {copy.heroSecondaryCta}
-            </a>
-          </div>
+          </span>
         </div>
 
-        <EcosystemTopology
-          projects={projects}
-          activeSlug={activeSlug}
-          copy={copy}
-          onSelectProject={onSelectProject}
-        />
+        <div className="hero-stage">
+          <h1 className="hero-title">{copy.heroTitle}</h1>
+
+          <div className="hero-lower">
+            <div className="hero-copy">
+              <p className="hero-role">{copy.heroRole}</p>
+
+              <div className="hero-cta-row">
+                <a href="#systems" className="btn btn-primary">
+                  {copy.heroPrimaryCta}
+                </a>
+                <a
+                  href="https://github.com/SofyanEkaFebriyanto"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost"
+                >
+                  {copy.heroSecondaryCta}
+                </a>
+              </div>
+            </div>
+
+            <dl className="spec-ledger">
+              <div className="spec-row">
+                <dt className="spec-key">{copy.heroSpecLabels.host}</dt>
+                <dd className="spec-val mono">{copy.heroSpecValues.host}</dd>
+              </div>
+              <div className="spec-row">
+                <dt className="spec-key">{copy.heroSpecLabels.memory}</dt>
+                <dd className="spec-val">{copy.heroSpecValues.memory}</dd>
+              </div>
+              <div className="spec-row">
+                <dt className="spec-key">{copy.heroSpecLabels.systems}</dt>
+                <dd className="spec-val mono">{copy.heroSpecValues.systems}</dd>
+              </div>
+              <div className="spec-row">
+                <dt className="spec-key">{copy.heroSpecLabels.stack}</dt>
+                <dd className="spec-val">{copy.heroSpecValues.stack}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
   );

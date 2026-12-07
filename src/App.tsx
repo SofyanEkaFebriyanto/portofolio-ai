@@ -1,19 +1,13 @@
 import { useCallback, useRef } from 'react';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { ControlHubSpotlight } from './components/ControlHubSpotlight';
 import { DossierDrawer } from './components/DossierDrawer';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InvalidDossierNotice } from './components/InvalidDossierNotice';
-import { SystemsLedger } from './components/SystemsLedger';
+import { ProjectShowcase } from './components/ProjectShowcase';
+import { SystemArchitecture } from './components/SystemArchitecture';
 import { UI_COPY } from './data/i18n';
-import {
-  CAPABILITY_PILLARS,
-  DOMAIN_COUNTS,
-  ECOSYSTEM_TRADEOFFS,
-  PROJECTS,
-} from './data/projects';
+import { CAPABILITY_PILLARS, ECOSYSTEM_TRADEOFFS, PROJECTS } from './data/projects';
 import { useDossierHash } from './hooks/useDossierHash';
 import { useLocale } from './hooks/useLocale';
 
@@ -67,34 +61,22 @@ export function App() {
             />
           )}
 
-          <Hero
-            copy={copy}
-            projects={PROJECTS}
-            activeSlug={activeProject?.slug ?? null}
-            onSelectProject={handleSelectProject}
-          />
+          <Hero copy={copy} />
 
-          <SystemsLedger
-            locale={locale}
-            copy={copy}
-            projects={PROJECTS}
-            domainCounts={DOMAIN_COUNTS}
-            onSelectProject={handleSelectProject}
-          />
-
-          <ControlHubSpotlight
+          <ProjectShowcase
             locale={locale}
             copy={copy}
             projects={PROJECTS}
             onSelectProject={handleSelectProject}
           />
 
-          <CapabilitiesSection
+          <SystemArchitecture
             locale={locale}
             copy={copy}
+            projects={PROJECTS}
             pillars={CAPABILITY_PILLARS}
-            projects={PROJECTS}
             tradeoffs={ECOSYSTEM_TRADEOFFS}
+            activeSlug={activeProject?.slug ?? null}
             onSelectProject={handleSelectProject}
           />
         </main>

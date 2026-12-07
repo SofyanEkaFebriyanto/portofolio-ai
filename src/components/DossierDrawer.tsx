@@ -132,7 +132,7 @@ export function DossierDrawer({
           <div className="drawer-nav-group">
             <button
               type="button"
-              className="btn btn-surface"
+              className="btn btn-ghost"
               disabled={!prevProject}
               onClick={() => prevProject && onSelectProject(prevProject.slug)}
             >
@@ -140,7 +140,7 @@ export function DossierDrawer({
             </button>
             <button
               type="button"
-              className="btn btn-surface"
+              className="btn btn-ghost"
               disabled={!nextProject}
               onClick={() => nextProject && onSelectProject(nextProject.slug)}
             >
@@ -176,38 +176,40 @@ export function DossierDrawer({
           </div>
 
           <div>
-            <div className="spotlight-meta" style={{ marginBottom: '12px' }}>
-              <span className="spotlight-index">
+            <div className="drawer-meta-bar">
+              <span className="plate-index">
                 {project.index} / {copy.domainLabels[project.domain]}
+                {project.controlledByNoirApp ? ` · ${copy.controlledBadgeLabel}` : ''}
               </span>
-              <div className="drawer-status-group">
-                {project.controlledByNoirApp && (
-                  <span className="controlled-tag">{copy.controlledBadgeLabel}</span>
-                )}
-                <span className="status-label" data-tone={tone}>
-                  <span className={`status-dot status-dot-${tone}`} aria-hidden="true" />
-                  {copy.statusLabels[project.status]}
-                </span>
-              </div>
+              <span className="status-inline" data-tone={tone}>
+                <span className={`status-dot status-dot-${tone}`} aria-hidden="true" />
+                {copy.statusLabels[project.status]}
+              </span>
             </div>
             <h2 id="dossier-title" className="drawer-title">
               {project.name}
             </h2>
-            <p className="spotlight-desc" style={{ marginTop: '8px' }}>
+            <p className="plate-summary" style={{ marginTop: '8px' }}>
               {project.summary[locale]}
             </p>
           </div>
 
-          <div>
-            <h3 className="drawer-section-label">{copy.drawerRoleLabel}</h3>
-            <p>{project.roleNote[locale]}</p>
-          </div>
+          <dl className="plate-specs">
+            <div className="plate-spec-row">
+              <dt className="plate-spec-key">{copy.drawerRoleLabel}</dt>
+              <dd className="plate-spec-val">{project.roleNote[locale]}</dd>
+            </div>
+            <div className="plate-spec-row">
+              <dt className="plate-spec-key">{copy.drawerStackLabel}</dt>
+              <dd className="plate-spec-val mono">{project.stack.join(', ')}</dd>
+            </div>
+          </dl>
 
           <div>
             <h3 className="drawer-section-label">{copy.drawerComponentsLabel}</h3>
             <ul className="drawer-components-list">
               {project.coreComponents[locale].map((component) => (
-                <li key={component} className="hub-component-item">
+                <li key={component} className="drawer-component-item">
                   {component}
                 </li>
               ))}
@@ -225,7 +227,7 @@ export function DossierDrawer({
 
           <div>
             <h3 className="drawer-section-label">{copy.drawerProblemLabel}</h3>
-            <p className="spotlight-desc">{project.problem[locale]}</p>
+            <p className="plate-summary">{project.problem[locale]}</p>
           </div>
 
           <div>
@@ -236,9 +238,12 @@ export function DossierDrawer({
           <div>
             <h3 className="drawer-section-label">{copy.drawerDecisionsLabel}</h3>
             <ul className="drawer-decisions">
-              {project.decisions[locale].map((decision) => (
+              {project.decisions[locale].map((decision, idx) => (
                 <li key={decision} className="drawer-decision-item">
-                  {decision}
+                  <span className="drawer-decision-num">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{decision}</span>
                 </li>
               ))}
             </ul>
@@ -269,7 +274,11 @@ export function DossierDrawer({
                 <ul className="tradeoffs-list">
                   {project.limitations[locale].map((item) => (
                     <li key={item} className="tradeoffs-item">
-                      <span className="tradeoffs-marker" data-polarity="limitation" aria-hidden="true">
+                      <span
+                        className="tradeoffs-marker"
+                        data-polarity="limitation"
+                        aria-hidden="true"
+                      >
                         -
                       </span>
                       <span>{item}</span>
@@ -281,20 +290,9 @@ export function DossierDrawer({
           </div>
 
           <div>
-            <h3 className="drawer-section-label">{copy.drawerStackLabel}</h3>
-            <div className="ledger-meta-group">
-              {project.stack.map((tech) => (
-                <span key={tech} className="stack-tag">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
             <h3 className="drawer-section-label">{copy.drawerLinksLabel}</h3>
             {project.isLocalOnly || project.links.length === 0 ? (
-              <p className="local-only-note">{copy.drawerLocalOnlyNotice}</p>
+              <p className="plate-summary">{copy.drawerLocalOnlyNotice}</p>
             ) : (
               <div className="drawer-links-row">
                 {project.links.map((link) => (
@@ -303,7 +301,7 @@ export function DossierDrawer({
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className={link.kind === 'live' ? 'btn btn-primary' : 'btn btn-surface'}
+                    className={link.kind === 'live' ? 'btn btn-primary' : 'btn btn-ghost'}
                   >
                     {link.label[locale]}
                   </a>

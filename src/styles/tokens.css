@@ -1,43 +1,56 @@
 :root {
-  /* 1. Primitive Tokens */
-  --raw-obsidian-950: #0b0f14;
-  --raw-obsidian-900: #121820;
-  --raw-obsidian-850: #18202b;
-  --raw-slate-800: #26303d;
-  --raw-slate-600: #5a697b;
-  --raw-slate-550: #657589;
-  --raw-slate-300: #919ca8;
-  --raw-ink-100: #e6edf3;
-  --raw-gold-300: #f0c766;
-  --raw-gold-400: #e8b84b;
-  --raw-gold-600: #b78a1f;
-  --raw-emerald-400: #3fb950;
-  --raw-sky-300: #79c0ff;
+  /* 1. Primitive Tokens (Swiss Industrial / Hardware Spec) */
+  --raw-stone-100: #f3f2ee;
+  --raw-stone-200: #e8e6df;
+  --raw-stone-300: #d4d1c8;
+  --raw-stone-500: #78756c;
+  --raw-stone-700: #52504a;
+  --raw-ink-950: #141413;
+  --raw-paper-white: #ffffff;
+  --raw-sheet-50: #f8f7f4;
+  --raw-bezel-950: #141413;
+  --raw-bezel-800: #2b2a27;
+  --raw-bezel-text: #d6d4cd;
 
-  /* 2. Semantic Tokens (WCAG AA Verified) */
-  --bg: var(--raw-obsidian-950);
-  --surface: var(--raw-obsidian-900);
-  --surface-2: var(--raw-obsidian-850);
-  --border: var(--raw-slate-800);
-  --border-strong: var(--raw-slate-600);
-  --border-surface: var(--raw-slate-550);
-  --text: var(--raw-ink-100);
-  --text-muted: var(--raw-slate-300);
-  --gold: var(--raw-gold-400);
-  --gold-hover: var(--raw-gold-300);
-  --gold-dim: var(--raw-gold-600);
-  --ok: var(--raw-emerald-400);
-  --info: var(--raw-sky-300);
-  --scrim: rgba(6, 9, 13, 0.92);
+  --raw-vermilion-500: #c4390d;
+  --raw-vermilion-600: #a62f0a;
+  --raw-vermilion-text: #b8330a;
+  --raw-emerald-700: #136f3a;
+  --raw-cobalt-700: #1d4ed8;
 
-  /* Typography */
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 2. Semantic Tokens (WCAG AA/AAA Verified) */
+  --bg: var(--raw-stone-100);
+  --bay: var(--raw-stone-200);
+  --surface: var(--raw-paper-white);
+  --sheet: var(--raw-sheet-50);
+  --bezel: var(--raw-bezel-950);
+  --bezel-border: var(--raw-bezel-800);
+  --bezel-text: var(--raw-bezel-text);
+  --rule: var(--raw-stone-300);
+  --border-control: var(--raw-stone-500);
 
-  --text-display: clamp(2.125rem, 1.5rem + 2.6vw, 3.625rem);
-  --text-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
-  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
-  --text-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --text: var(--raw-ink-950);
+  --text-muted: var(--raw-stone-700);
+
+  --accent: var(--raw-vermilion-500);
+  --accent-hover: var(--raw-vermilion-600);
+  --accent-ink: var(--raw-vermilion-text);
+  --accent-tint: rgba(196, 57, 13, 0.08);
+  --on-accent: var(--raw-paper-white);
+
+  --ok: var(--raw-emerald-700);
+  --info: var(--raw-cobalt-700);
+  --scrim: rgba(20, 20, 19, 0.56);
+
+  /* Typography (5-step ladder) */
+  --font-sans: 'Archivo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(2rem, 1.1rem + 4.1vw, 5.125rem);
+  --text-section: clamp(1.75rem, 1.35rem + 1.3vw, 2.5rem);
+  --text-plate: clamp(1.1875rem, 1.08rem + 0.45vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+  --text-body: 1rem;
   --text-meta: 0.8125rem;
 
   /* Spacing Scale */
@@ -49,24 +62,23 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 72px;
+  --space-9: 96px;
 
-  /* Radii (deliberate hierarchy, zero pill-everywhere) */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-drawer: 10px;
+  /* Radii (deliberate stepped scale) */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 
   /* Motion (emil-design-eng curves) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-press: 120ms;
-  --dur-ui: 180ms;
-  --dur-drawer-enter: 260ms;
-  --dur-drawer-exit: 200ms;
+  --dur-press: 110ms;
+  --dur-ui: 170ms;
+  --dur-drawer-enter: 250ms;
 
   /* 3. Component Tokens */
-  --container-max: 1180px;
-  --header-height: 68px;
-  --drawer-width: 680px;
+  --container-max: 1240px;
+  --header-height: 64px;
+  --drawer-width: 700px;
 }
