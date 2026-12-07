@@ -180,10 +180,15 @@ export function DossierDrawer({
               <span className="spotlight-index">
                 {project.index} / {copy.domainLabels[project.domain]}
               </span>
-              <span className="status-label" data-tone={tone}>
-                <span className={`status-dot status-dot-${tone}`} aria-hidden="true" />
-                {copy.statusLabels[project.status]}
-              </span>
+              <div className="drawer-status-group">
+                {project.controlledByNoirApp && (
+                  <span className="controlled-tag">{copy.controlledBadgeLabel}</span>
+                )}
+                <span className="status-label" data-tone={tone}>
+                  <span className={`status-dot status-dot-${tone}`} aria-hidden="true" />
+                  {copy.statusLabels[project.status]}
+                </span>
+              </div>
             </div>
             <h2 id="dossier-title" className="drawer-title">
               {project.name}
@@ -196,6 +201,17 @@ export function DossierDrawer({
           <div>
             <h3 className="drawer-section-label">{copy.drawerRoleLabel}</h3>
             <p>{project.roleNote[locale]}</p>
+          </div>
+
+          <div>
+            <h3 className="drawer-section-label">{copy.drawerComponentsLabel}</h3>
+            <ul className="drawer-components-list">
+              {project.coreComponents[locale].map((component) => (
+                <li key={component} className="hub-component-item">
+                  {component}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>
@@ -226,6 +242,42 @@ export function DossierDrawer({
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div>
+            <h3 className="drawer-section-label">{copy.drawerTradeoffsLabel}</h3>
+            <div className="drawer-tradeoffs-grid">
+              <div className="tradeoffs-col">
+                <h4 className="tradeoffs-heading" data-polarity="strength">
+                  {copy.strengthsLabel}
+                </h4>
+                <ul className="tradeoffs-list">
+                  {project.strengths[locale].map((item) => (
+                    <li key={item} className="tradeoffs-item">
+                      <span className="tradeoffs-marker" data-polarity="strength" aria-hidden="true">
+                        +
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="tradeoffs-col">
+                <h4 className="tradeoffs-heading" data-polarity="limitation">
+                  {copy.limitationsLabel}
+                </h4>
+                <ul className="tradeoffs-list">
+                  {project.limitations[locale].map((item) => (
+                    <li key={item} className="tradeoffs-item">
+                      <span className="tradeoffs-marker" data-polarity="limitation" aria-hidden="true">
+                        -
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
           <div>

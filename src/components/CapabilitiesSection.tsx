@@ -1,10 +1,17 @@
-import type { CapabilityPillar, Locale, ProjectDossier, UiCopy } from '../data/types';
+import type {
+  CapabilityPillar,
+  EcosystemTradeoff,
+  Locale,
+  ProjectDossier,
+  UiCopy,
+} from '../data/types';
 
 interface CapabilitiesSectionProps {
   locale: Locale;
   copy: UiCopy;
   pillars: readonly CapabilityPillar[];
   projects: readonly ProjectDossier[];
+  tradeoffs: EcosystemTradeoff;
   onSelectProject: (slug: string, trigger: HTMLElement | null) => void;
 }
 
@@ -13,6 +20,7 @@ export function CapabilitiesSection({
   copy,
   pillars,
   projects,
+  tradeoffs,
   onSelectProject,
 }: CapabilitiesSectionProps) {
   return (
@@ -53,6 +61,47 @@ export function CapabilitiesSection({
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="tradeoffs-panel">
+          <div className="tradeoffs-header">
+            <h3 className="tradeoffs-title">{copy.ecosystemTradeoffsTitle}</h3>
+            <p className="section-subtitle">{copy.ecosystemTradeoffsSubtitle}</p>
+          </div>
+
+          <div className="tradeoffs-grid">
+            <div className="tradeoffs-col">
+              <h4 className="tradeoffs-heading" data-polarity="strength">
+                {copy.strengthsLabel}
+              </h4>
+              <ul className="tradeoffs-list">
+                {tradeoffs.strengths[locale].map((item) => (
+                  <li key={item} className="tradeoffs-item">
+                    <span className="tradeoffs-marker" data-polarity="strength" aria-hidden="true">
+                      +
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="tradeoffs-col">
+              <h4 className="tradeoffs-heading" data-polarity="limitation">
+                {copy.limitationsLabel}
+              </h4>
+              <ul className="tradeoffs-list">
+                {tradeoffs.limitations[locale].map((item) => (
+                  <li key={item} className="tradeoffs-item">
+                    <span className="tradeoffs-marker" data-polarity="limitation" aria-hidden="true">
+                      -
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>

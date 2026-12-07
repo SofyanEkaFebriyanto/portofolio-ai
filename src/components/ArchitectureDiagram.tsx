@@ -110,6 +110,8 @@ export function ArchitectureDiagram({
               y2={y2}
               stroke="#657589"
               strokeWidth="1.5"
+              data-bidirectional={edge.bidirectional ? 'true' : 'false'}
+              markerStart={edge.bidirectional ? `url(#${markerId})` : undefined}
               markerEnd={`url(#${markerId})`}
             />
           );

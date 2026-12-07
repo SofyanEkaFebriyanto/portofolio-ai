@@ -9,7 +9,7 @@ describe('Full AI Portfolio App Integration', () => {
     document.documentElement.lang = 'en';
   });
 
-  it('opens DossierDrawer from ledger, navigates Prev/Next, copies link, and restores focus on Escape', async () => {
+  it('opens DossierDrawer from ledger, shows core components, tradeoffs, bidirectional SVG edge, Prev/Next, copies link, and restores focus on Escape', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
@@ -20,22 +20,28 @@ describe('Full AI Portfolio App Integration', () => {
 
     const systemsSection = document.getElementById('systems')!;
     const triggerBtn = within(systemsSection).getByRole('button', {
-      name: 'Inspect Dossier: Kantor AI',
+      name: 'Inspect Dossier: Noir App',
     });
     triggerBtn.focus();
     fireEvent.click(triggerBtn);
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
-    expect(window.location.hash).toBe('#project/kantor-ai');
+    expect(window.location.hash).toBe('#project/noir-app');
+    expect(dialog).toHaveTextContent('Core Components');
+    expect(dialog).toHaveTextContent('Web App + Android App (Full Voice)');
+    expect(dialog).toHaveTextContent('Strengths & Limitations');
+    expect(dialog.querySelector('line[data-bidirectional="true"]')).toBeInTheDocument();
+
     const closeBtn = screen.getByRole('button', { name: 'Close' });
     expect(closeBtn).toHaveFocus();
 
     const nextBtn = screen.getByRole('button', { name: 'Next' });
     nextBtn.focus();
     fireEvent.click(nextBtn);
-    expect(window.location.hash).toBe('#project/noir-app');
-    expect(dialog).toHaveTextContent('Noir App');
+    expect(window.location.hash).toBe('#project/kantor-ai');
+    expect(dialog).toHaveTextContent('Kantor AI');
+    expect(dialog).toHaveTextContent('Controlled via Noir App');
     expect(nextBtn).toHaveFocus();
     expect(closeBtn).not.toHaveFocus();
 
@@ -51,28 +57,35 @@ describe('Full AI Portfolio App Integration', () => {
     expect(triggerBtn).toHaveFocus();
   });
 
-  it('toggles language EN -> ID across headings, capabilities, and local prototype notice', () => {
+  it('toggles language EN -> ID across H1, ecosystem tradeoffs, and Noirskala dossier', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'ID' }));
 
     expect(document.documentElement.lang).toBe('id');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Sistem AI yang dirancang dari spesifikasi hingga runtime produksi.'
+      'Ekosistem AI kendali suara di atas homeserver Armbian.'
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Kelebihan & Kekurangan Ekosistem' })
+    ).toBeInTheDocument();
+
+    const systemsSection = document.getElementById('systems')!;
+    fireEvent.click(
+      within(systemsSection).getByRole('button', { name: 'Buka Dossier: Noirskala' })
     );
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Buka Dossier: Trading AI: XAUUSD RSI Gatekeeper' })
-    );
-    expect(screen.getByRole('dialog')).toHaveTextContent(
-      'Repositori lokal (prototipe privat, tidak dipublikasikan di GitHub).'
-    );
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent('Dikendalikan via Noir App');
+    expect(dialog).toHaveTextContent('upstream ARTEX');
+    expect(dialog).toHaveTextContent('Kelebihan & Kekurangan');
+    expect(dialog).toHaveTextContent('vibe coding');
   });
 
-  it('shows recovery alert when loaded with an invalid #project/<unknown> hash', () => {
-    window.location.hash = '#project/unknown-repo';
+  it('shows recovery alert when loaded with a retired or unknown #project/<slug> hash', () => {
+    window.location.hash = '#project/otnay-agent';
     render(<App />);
 
-    expect(screen.getByRole('alert')).toHaveTextContent('unknown-repo');
+    expect(screen.getByRole('alert')).toHaveTextContent('otnay-agent');
     fireEvent.click(screen.getByRole('button', { name: 'View All Systems' }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(window.location.hash).toBe('');
@@ -92,7 +105,7 @@ describe('Full AI Portfolio App Integration', () => {
     render(<App />);
 
     const capabilitiesSection = document.getElementById('capabilities')!;
-    const proofChip = within(capabilitiesSection).getByRole('button', { name: /01 Kantor AI/i });
+    const proofChip = within(capabilitiesSection).getByRole('button', { name: /02 Kantor AI/i });
     fireEvent.click(proofChip);
 
     const dialog = screen.getByRole('dialog');
@@ -108,7 +121,6 @@ describe('Full AI Portfolio App Integration', () => {
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
     expect(lastFocusable).toHaveFocus();
 
-    // Simulate clicking non-focusable prose so focus falls back to document.body
     (document.activeElement as HTMLElement | null)?.blur();
     expect(document.activeElement).toBe(document.body);
     fireEvent.keyDown(document, { key: 'Tab' });
@@ -117,5 +129,29 @@ describe('Full AI Portfolio App Integration', () => {
     (document.activeElement as HTMLElement | null)?.blur();
     fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
     expect(lastFocusable).toHaveFocus();
+  });
+
+  it('opens dossiers from ControlHubSpotlight routing rows and CapabilitiesSection proof buttons', () => {
+    render(<App />);
+
+    const spotlightHeading = screen.getByRole('heading', { name: 'Noir App Control Hub' });
+    const spotlightSection = spotlightHeading.closest('section')!;
+    fireEvent.click(
+      within(spotlightSection).getByRole('button', {
+        name: 'Inspect Dossier: Noir Studio Content Engine',
+      })
+    );
+    expect(window.location.hash).toBe('#project/noirstudio-content-engine');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Noir Studio Content Engine');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    const capabilitiesSection = document.getElementById('capabilities')!;
+    fireEvent.click(
+      within(capabilitiesSection).getByRole('button', { name: /04 Noirskala/i })
+    );
+    expect(window.location.hash).toBe('#project/noirskala');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Noirskala');
   });
 });
