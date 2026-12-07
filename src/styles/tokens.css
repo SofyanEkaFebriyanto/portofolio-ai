@@ -28,7 +28,7 @@
   --gold-dim: var(--raw-gold-600);
   --ok: var(--raw-emerald-400);
   --info: var(--raw-sky-300);
-  --scrim: rgba(6, 9, 13, 0.76);
+  --scrim: rgba(6, 9, 13, 0.92);
 
   /* Typography */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;

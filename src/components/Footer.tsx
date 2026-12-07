@@ -42,24 +42,24 @@ export function Footer({ copy }: FooterProps) {
             </li>
             <li>
               <a
-                href="https://sefy.my.id"
+                href="https://sofyanekafebriyanto.github.io"
                 target="_blank"
                 rel="noreferrer"
                 className="footer-link"
               >
                 <span>{copy.footerLinks.website}</span>
-                <span className="footer-link-meta">sefy.my.id</span>
+                <span className="footer-link-meta">sofyanekafebriyanto.github.io</span>
               </a>
             </li>
             <li>
               <a
-                href="https://tim.sefy.my.id"
+                href="https://sefy.my.id/kantorv3/"
                 target="_blank"
                 rel="noreferrer"
                 className="footer-link"
               >
                 <span>{copy.footerLinks.kantor}</span>
-                <span className="footer-link-meta">tim.sefy.my.id</span>
+                <span className="footer-link-meta">sefy.my.id/kantorv3/</span>
               </a>
             </li>
             <li>
@@ -78,6 +78,7 @@ export function Footer({ copy }: FooterProps) {
 
         <div className="footer-bottom">
           <span>{copy.footerHallmark}</span>
+          <span>© 2026</span>
           <span>{copy.footerOwnerNote}</span>
         </div>
       </div>

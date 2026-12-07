@@ -87,6 +87,11 @@ export const PROJECTS: readonly ProjectDossier[] = [
     stack: ['Go', 'Flutter', 'WebSocket', 'Armbian STB HG680P', 'Obsidian Memory', 'LLM'],
     links: [
       {
+        label: { en: 'Open Live App', id: 'Buka Noir Live' },
+        url: 'https://noir.sefy.my.id',
+        kind: 'live',
+      },
+      {
         label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
         url: 'https://github.com/SofyanEkaFebriyanto/noir-app',
         kind: 'github',
@@ -193,13 +198,8 @@ export const PROJECTS: readonly ProjectDossier[] = [
     stack: ['LLM', 'Three.js', 'WebGL', 'Python', 'TypeScript', 'PixiJS'],
     links: [
       {
-        label: { en: 'Open Live Office', id: 'Buka Kantor Live' },
+        label: { en: 'Kantor AI v3', id: 'Kantor AI v3' },
         url: 'https://sefy.my.id/kantorv3/',
-        kind: 'live',
-      },
-      {
-        label: { en: 'Kantor AI Landing', id: 'Landing Kantor AI' },
-        url: 'https://tim.sefy.my.id',
         kind: 'live',
       },
       {
