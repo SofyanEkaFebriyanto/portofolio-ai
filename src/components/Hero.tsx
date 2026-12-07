@@ -14,6 +14,7 @@ export function Hero({ copy, projects, activeSlug, onSelectProject }: HeroProps)
       <div className="container hero-grid">
         <div className="hero-copy">
           <h1 className="hero-title">{copy.heroTitle}</h1>
+          <p className="hero-role">{copy.heroRole}</p>
           <p className="hero-summary">{copy.heroSummary}</p>
 
           <p className="hero-availability">

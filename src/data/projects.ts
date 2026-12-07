@@ -12,7 +12,6 @@ export const PROJECTS: readonly ProjectDossier[] = [
     name: 'Noir App',
     domain: 'hub',
     status: 'active',
-    featured: 'lead',
     isLocalOnly: false,
     controlledByNoirApp: false,
     roleNote: {

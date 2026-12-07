@@ -21,7 +21,8 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
     const mobileNav = document.getElementById('mobile-nav');
     expect(mobileNav).toBeInTheDocument();
-    expect(within(mobileNav!).getByRole('link', { name: 'Systems' })).toBeInTheDocument();
+    expect(within(mobileNav!).getByRole('link', { name: 'Projects' })).toBeInTheDocument();
+    expect(within(mobileNav!).getByRole('link', { name: 'Architecture' })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
@@ -40,7 +41,10 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
       />
     );
 
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    const headings = screen.getAllByRole('heading', { level: 1 });
+    expect(headings).toHaveLength(1);
+    expect(headings[0]).toHaveTextContent('Sofyan Eka Febriyanto');
+    expect(screen.getByText(UI_COPY.en.heroRole)).toBeInTheDocument();
     expect(screen.getAllByRole('button')).toHaveLength(4);
 
     const noirAppNode = screen.getByRole('button', { name: /01.*Noir App/i });

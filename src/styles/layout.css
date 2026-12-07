@@ -230,6 +230,15 @@
   overflow-wrap: break-word;
 }
 
+.hero-role {
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text);
+  max-width: 52ch;
+  overflow-wrap: break-word;
+}
+
 .hero-summary {
   color: var(--text-muted);
   max-width: 60ch;

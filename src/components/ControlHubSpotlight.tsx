@@ -26,7 +26,7 @@ export function ControlHubSpotlight({
   const hubRepoLink = hub.links.find((link) => link.kind === 'github');
 
   return (
-    <section className="spotlight-section" aria-labelledby="spotlight-heading">
+    <section id="architecture" className="spotlight-section" aria-labelledby="spotlight-heading">
       <div className="container">
         <div className="section-header">
           <h2 id="spotlight-heading" className="section-title">

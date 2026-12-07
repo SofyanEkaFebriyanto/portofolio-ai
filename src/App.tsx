@@ -74,18 +74,18 @@ export function App() {
             onSelectProject={handleSelectProject}
           />
 
-          <ControlHubSpotlight
-            locale={locale}
-            copy={copy}
-            projects={PROJECTS}
-            onSelectProject={handleSelectProject}
-          />
-
           <SystemsLedger
             locale={locale}
             copy={copy}
             projects={PROJECTS}
             domainCounts={DOMAIN_COUNTS}
+            onSelectProject={handleSelectProject}
+          />
+
+          <ControlHubSpotlight
+            locale={locale}
+            copy={copy}
+            projects={PROJECTS}
             onSelectProject={handleSelectProject}
           />
 

@@ -43,7 +43,6 @@ export interface ProjectDossier {
   name: string;
   domain: ProjectDomain;
   status: ProjectStatus;
-  featured?: 'lead';
   isLocalOnly: boolean;
   controlledByNoirApp: boolean;
   roleNote: LocalizedText;
@@ -78,6 +77,7 @@ export interface UiCopy {
   navAriaLabel: string;
   langSwitchAriaLabel: string;
   navSystems: string;
+  navArchitecture: string;
   navCapabilities: string;
   navContact: string;
   menuLabel: string;
@@ -85,6 +85,7 @@ export interface UiCopy {
   availabilityShort: string;
   availabilityFull: string;
   heroTitle: string;
+  heroRole: string;
   heroSummary: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;

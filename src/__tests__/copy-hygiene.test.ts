@@ -148,6 +148,14 @@ describe('Portfolio data & antislop copy hygiene', () => {
     expect(enKeys).toEqual(idKeys);
   });
 
+  it('centers portfolio branding on Sofyan Eka Febriyanto and localizes Indonesian availability', () => {
+    expect(UI_COPY.en.heroTitle).toContain('Sofyan Eka Febriyanto');
+    expect(UI_COPY.id.heroTitle).toContain('Sofyan Eka Febriyanto');
+    expect(UI_COPY.en.footerHallmark.startsWith('SOFYAN')).toBe(true);
+    expect(UI_COPY.id.footerHallmark.startsWith('SOFYAN')).toBe(true);
+    expect(UI_COPY.id.availabilityFull).toContain('Tersedia');
+  });
+
   it('has zero banned generic CTA labels and valid capability pillar project slugs', () => {
     const ctaEntries = [
       ...collectStrings(UI_COPY, 'UI_COPY'),

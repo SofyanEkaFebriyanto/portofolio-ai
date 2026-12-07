@@ -36,6 +36,9 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
           <a href="#systems" className="nav-link">
             {copy.navSystems}
           </a>
+          <a href="#architecture" className="nav-link">
+            {copy.navArchitecture}
+          </a>
           <a href="#capabilities" className="nav-link">
             {copy.navCapabilities}
           </a>
@@ -90,6 +93,11 @@ export function Header({ locale, copy, onSetLocale }: HeaderProps) {
                 <li>
                   <a href="#systems" className="mobile-nav-link" onClick={closeMenu}>
                     {copy.navSystems}
+                  </a>
+                </li>
+                <li>
+                  <a href="#architecture" className="mobile-nav-link" onClick={closeMenu}>
+                    {copy.navArchitecture}
                   </a>
                 </li>
                 <li>

@@ -62,9 +62,14 @@ describe('Full AI Portfolio App Integration', () => {
     fireEvent.click(screen.getByRole('button', { name: 'ID' }));
 
     expect(document.documentElement.lang).toBe('id');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Ekosistem AI kendali suara di atas homeserver Armbian.'
-    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Sofyan Eka Febriyanto');
+    expect(
+      screen.getByText(/AI Systems Engineer yang membangun runtime suara/i)
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Tersedia untuk AI Engineering & Freelance').length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getByRole('heading', { name: 'Cara Keempat Sistem Terhubung' })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Kelebihan & Kekurangan Ekosistem' })
     ).toBeInTheDocument();
@@ -131,10 +136,16 @@ describe('Full AI Portfolio App Integration', () => {
     expect(lastFocusable).toHaveFocus();
   });
 
-  it('opens dossiers from ControlHubSpotlight routing rows and CapabilitiesSection proof buttons', () => {
+  it('orders Selected Projects before Architecture and opens dossiers from ControlHubSpotlight and CapabilitiesSection', () => {
     render(<App />);
 
-    const spotlightHeading = screen.getByRole('heading', { name: 'Noir App Control Hub' });
+    const systemsSection = document.getElementById('systems')!;
+    const architectureSection = document.getElementById('architecture')!;
+    expect(
+      Boolean(systemsSection.compareDocumentPosition(architectureSection) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).toBe(true);
+
+    const spotlightHeading = screen.getByRole('heading', { name: 'How My Systems Connect' });
     const spotlightSection = spotlightHeading.closest('section')!;
     fireEvent.click(
       within(spotlightSection).getByRole('button', {
