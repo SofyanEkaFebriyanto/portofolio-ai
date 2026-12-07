@@ -118,4 +118,36 @@ describe('ControlHubSpotlight & SystemsLedger', () => {
     expect(screen.getAllByText(UI_COPY.en.controlledBadgeLabel)).toHaveLength(3);
     expect(screen.getByText(/upstream ARTEX/i)).toBeInTheDocument();
   });
+
+  it('matches Noirskala when searching for advertised Pentest example in EN and ID', () => {
+    const { rerender } = render(
+      <SystemsLedger
+        locale="en"
+        copy={UI_COPY.en}
+        projects={PROJECTS}
+        domainCounts={DOMAIN_COUNTS}
+        onSelectProject={vi.fn()}
+      />
+    );
+
+    const enSearch = screen.getByLabelText(UI_COPY.en.searchLabel);
+    fireEvent.change(enSearch, { target: { value: 'Pentest' } });
+    expect(screen.getByText(/Showing 1 of 4 systems/i)).toBeInTheDocument();
+    expect(screen.getByText('Noirskala')).toBeInTheDocument();
+
+    rerender(
+      <SystemsLedger
+        locale="id"
+        copy={UI_COPY.id}
+        projects={PROJECTS}
+        domainCounts={DOMAIN_COUNTS}
+        onSelectProject={vi.fn()}
+      />
+    );
+
+    const idSearch = screen.getByLabelText(UI_COPY.id.searchLabel);
+    fireEvent.change(idSearch, { target: { value: 'Pentest' } });
+    expect(screen.getByText(/Menampilkan 1 dari 4 sistem/i)).toBeInTheDocument();
+    expect(screen.getByText('Noirskala')).toBeInTheDocument();
+  });
 });

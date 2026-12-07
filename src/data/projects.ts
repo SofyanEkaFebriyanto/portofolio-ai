@@ -362,13 +362,13 @@ export const PROJECTS: readonly ProjectDossier[] = [
     coreComponents: {
       en: [
         'LLM Security Core',
-        'Vibe-Coded Web & Bug Bounty Scanner (Go)',
+        'Vibe-Coded Web & Bug Bounty Pentest Scanner (Go)',
         'PostgreSQL Evidence Store & Asset Coverage Graph',
         'Noir App Voice Control Bridge',
       ],
       id: [
         'Inti Keamanan LLM',
-        'Scanner Web Vibe Coding & Bug Bounty (Go)',
+        'Scanner Pentest Web Vibe Coding & Bug Bounty (Go)',
         'Penyimpanan Bukti PostgreSQL & Graf Cakupan Aset',
         'Jembatan Kontrol Suara Noir App',
       ],
