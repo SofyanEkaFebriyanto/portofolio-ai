@@ -42,13 +42,13 @@ export function Footer({ copy }: FooterProps) {
             </li>
             <li>
               <a
-                href="https://sofyanekafebriyanto.github.io"
+                href="https://sefy.my.id"
                 target="_blank"
                 rel="noreferrer"
                 className="footer-link"
               >
                 <span>{copy.footerLinks.website}</span>
-                <span className="footer-link-meta">sofyanekafebriyanto.github.io</span>
+                <span className="footer-link-meta">sefy.my.id</span>
               </a>
             </li>
             <li>
