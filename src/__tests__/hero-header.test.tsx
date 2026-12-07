@@ -29,7 +29,7 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     expect(menuBtn).toHaveFocus();
   });
 
-  it('renders single H1 and interactive topology buttons for all 8 projects', () => {
+  it('renders single H1 and hub-and-spoke interactive buttons for all 4 projects', () => {
     const onSelectProject = vi.fn();
     render(
       <Hero
@@ -41,10 +41,34 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     );
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getAllByRole('button')).toHaveLength(PROJECTS.length);
-    const kantorNode = screen.getByRole('button', { name: /01.*Kantor AI/i });
-    fireEvent.click(kantorNode);
-    expect(onSelectProject).toHaveBeenCalledWith('kantor-ai', kantorNode);
+    expect(screen.getAllByRole('button')).toHaveLength(4);
+
+    const noirAppNode = screen.getByRole('button', { name: /01.*Noir App/i });
+    const noirskalaNode = screen.getByRole('button', { name: /04.*Noirskala/i });
+    fireEvent.click(noirAppNode);
+    expect(onSelectProject).toHaveBeenCalledWith('noir-app', noirAppNode);
+    fireEvent.click(noirskalaNode);
+    expect(onSelectProject).toHaveBeenCalledWith('noirskala', noirskalaNode);
+  });
+
+  it('renders Obsidian local memory and LAN router context labels as non-interactive topology context', () => {
+    render(
+      <Hero
+        copy={UI_COPY.en}
+        projects={PROJECTS}
+        activeSlug="noir-app"
+        onSelectProject={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText(UI_COPY.en.topologyObsidianLabel)).toBeInTheDocument();
+    expect(screen.getByText(UI_COPY.en.topologyLanLabel)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: UI_COPY.en.topologyObsidianLabel })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: UI_COPY.en.topologyLanLabel })
+    ).not.toBeInTheDocument();
   });
 
   it('renders accessible role="alert" banner for invalid dossier slug and triggers view systems or dismiss', () => {
@@ -52,7 +76,7 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     const onDismiss = vi.fn();
     render(
       <InvalidDossierNotice
-        invalidSlug="ghost-slug"
+        invalidSlug="otnay-agent"
         copy={UI_COPY.en}
         onViewSystems={onViewSystems}
         onDismiss={onDismiss}
@@ -60,7 +84,7 @@ describe('Header, Hero, EcosystemTopology & InvalidDossierNotice', () => {
     );
 
     const alert = screen.getByRole('alert');
-    expect(alert).toHaveTextContent('ghost-slug');
+    expect(alert).toHaveTextContent('otnay-agent');
     fireEvent.click(screen.getByRole('button', { name: UI_COPY.en.invalidHashReset }));
     expect(onViewSystems).toHaveBeenCalledTimes(1);
 
