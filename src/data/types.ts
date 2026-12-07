@@ -1,9 +1,9 @@
 export type Locale = 'en' | 'id';
 
-export type ProjectDomain = 'agents' | 'voice-media' | 'ml-infra';
+export type ProjectDomain = 'hub' | 'controlled';
 export type DomainKey = 'all' | ProjectDomain;
 
-export type ProjectStatus = 'live' | 'active' | 'local-rd' | 'fork-localization';
+export type ProjectStatus = 'live' | 'active' | 'fork-adaptation';
 
 export type LocalizedText = Record<Locale, string>;
 export type LocalizedList = Record<Locale, readonly string[]>;
@@ -21,6 +21,7 @@ export interface ArchitectureEdge {
   from: string;
   to: string;
   label?: string;
+  bidirectional?: boolean;
 }
 
 export interface ArchitectureGraph {
@@ -42,14 +43,18 @@ export interface ProjectDossier {
   name: string;
   domain: ProjectDomain;
   status: ProjectStatus;
-  featured?: 'lead' | 'companion';
+  featured?: 'lead';
   isLocalOnly: boolean;
+  controlledByNoirApp: boolean;
   roleNote: LocalizedText;
   tagline: LocalizedText;
   summary: LocalizedText;
   problem: LocalizedText;
   solution: LocalizedText;
+  coreComponents: LocalizedList;
   decisions: LocalizedList;
+  strengths: LocalizedList;
+  limitations: LocalizedList;
   stack: readonly string[];
   links: readonly ProjectLink[];
   graph: ArchitectureGraph;
@@ -60,6 +65,11 @@ export interface CapabilityPillar {
   title: LocalizedText;
   description: LocalizedText;
   projectSlugs: readonly string[];
+}
+
+export interface EcosystemTradeoff {
+  strengths: LocalizedList;
+  limitations: LocalizedList;
 }
 
 export interface UiCopy {
@@ -81,12 +91,21 @@ export interface UiCopy {
   topologyTitle: string;
   topologyHint: string;
   topologyHubLabel: string;
+  topologyHubSublabel: string;
+  topologyObsidianLabel: string;
+  topologyLanLabel: string;
   invalidHashTitle: string;
   invalidHashBodyPrefix: string;
   invalidHashReset: string;
   dismissLabel: string;
   spotlightTitle: string;
   spotlightSubtitle: string;
+  spotlightComponentsLabel: string;
+  spotlightRoutingLabel: string;
+  spotlightLanLabel: string;
+  spotlightLanDetail: string;
+  spotlightInfraTag: string;
+  controlledBadgeLabel: string;
   openLiveOffice: string;
   inspectDossier: string;
   ledgerTitle: string;
@@ -105,6 +124,10 @@ export interface UiCopy {
   capabilitiesTitle: string;
   capabilitiesSubtitle: string;
   capabilitiesProofLabel: string;
+  ecosystemTradeoffsTitle: string;
+  ecosystemTradeoffsSubtitle: string;
+  strengthsLabel: string;
+  limitationsLabel: string;
   drawerPrev: string;
   drawerNext: string;
   drawerCopyLink: string;
@@ -112,11 +135,13 @@ export interface UiCopy {
   drawerLinkCopyError: string;
   drawerClose: string;
   drawerRoleLabel: string;
+  drawerComponentsLabel: string;
   drawerProblemLabel: string;
   drawerSolutionLabel: string;
   drawerArchitectureLabel: string;
   architectureDiagramLabel: string;
   drawerDecisionsLabel: string;
+  drawerTradeoffsLabel: string;
   drawerStackLabel: string;
   drawerLinksLabel: string;
   drawerLocalOnlyNotice: string;

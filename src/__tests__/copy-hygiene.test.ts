@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { CAPABILITY_PILLARS, DOMAIN_COUNTS, PROJECTS } from '../data/projects';
+import {
+  CAPABILITY_PILLARS,
+  DOMAIN_COUNTS,
+  ECOSYSTEM_TRADEOFFS,
+  PROJECTS,
+} from '../data/projects';
 import { UI_COPY } from '../data/i18n';
 
 const BANNED_BUZZWORDS = [
@@ -15,6 +20,11 @@ const BANNED_BUZZWORDS = [
   'elevate',
   'game-changer',
   'game changer',
+  'intelligent',
+  'ultimate',
+  'powerful',
+  'effortless',
+  'robust',
   'revolusioner',
   'terdepan',
   'tanpa batas',
@@ -44,24 +54,30 @@ function collectStrings(value: unknown, trail = ''): Array<{ path: string; text:
 }
 
 describe('Portfolio data & antislop copy hygiene', () => {
-  it('contains exactly 8 verified projects matching domain totals', () => {
-    expect(PROJECTS).toHaveLength(8);
-    expect(DOMAIN_COUNTS.all).toBe(8);
-    expect(DOMAIN_COUNTS.agents).toBe(3);
-    expect(DOMAIN_COUNTS['voice-media']).toBe(2);
-    expect(DOMAIN_COUNTS['ml-infra']).toBe(3);
-    expect(DOMAIN_COUNTS.agents + DOMAIN_COUNTS['voice-media'] + DOMAIN_COUNTS['ml-infra']).toBe(8);
+  it('contains exactly 4 core systems matching hub and controlled domain totals', () => {
+    expect(PROJECTS).toHaveLength(4);
+    expect(PROJECTS.map((p) => p.slug)).toEqual([
+      'noir-app',
+      'kantor-ai',
+      'noirstudio-content-engine',
+      'noirskala',
+    ]);
+    expect(DOMAIN_COUNTS.all).toBe(4);
+    expect(DOMAIN_COUNTS.hub).toBe(1);
+    expect(DOMAIN_COUNTS.controlled).toBe(3);
+    expect(DOMAIN_COUNTS.hub + DOMAIN_COUNTS.controlled).toBe(4);
   });
 
-  it('has zero em dashes and zero banned AI buzzwords across all bilingual strings', () => {
+  it('has zero em dashes and zero banned R-16 buzzwords across all bilingual strings', () => {
     const entries = [
       ...collectStrings(PROJECTS, 'PROJECTS'),
       ...collectStrings(CAPABILITY_PILLARS, 'CAPABILITY_PILLARS'),
+      ...collectStrings(ECOSYSTEM_TRADEOFFS, 'ECOSYSTEM_TRADEOFFS'),
       ...collectStrings(UI_COPY, 'UI_COPY'),
     ];
 
     for (const { path, text } of entries) {
-      expect(text, `Em dash found at ${path}`).not.toContain('—');
+      expect(text, `Em dash found at ${path}`).not.toContain('\u2014');
       const lower = text.toLowerCase();
       for (const word of BANNED_BUZZWORDS) {
         expect(lower, `Banned buzzword "${word}" found at ${path}`).not.toContain(word);
@@ -69,29 +85,61 @@ describe('Portfolio data & antislop copy hygiene', () => {
     }
   });
 
-  it('has valid architecture graph node references and 3 decisions per project', () => {
+  it('has valid orthogonal architecture graph references, 3 decisions, core components, and tradeoffs per project', () => {
     for (const project of PROJECTS) {
-      const nodeIds = new Set(project.graph.nodes.map((n) => n.id));
+      const nodeMap = new Map(project.graph.nodes.map((n) => [n.id, n]));
       expect(project.decisions.en).toHaveLength(3);
       expect(project.decisions.id).toHaveLength(3);
+      expect(project.coreComponents.en.length).toBeGreaterThanOrEqual(3);
+      expect(project.coreComponents.id.length).toBeGreaterThanOrEqual(3);
+      expect(project.strengths.en).toHaveLength(3);
+      expect(project.strengths.id).toHaveLength(3);
+      expect(project.limitations.en).toHaveLength(3);
+      expect(project.limitations.id).toHaveLength(3);
+
       for (const edge of project.graph.edges) {
-        expect(nodeIds.has(edge.from), `${project.slug} missing source node ${edge.from}`).toBe(true);
-        expect(nodeIds.has(edge.to), `${project.slug} missing target node ${edge.to}`).toBe(true);
+        const fromNode = nodeMap.get(edge.from);
+        const toNode = nodeMap.get(edge.to);
+        expect(fromNode, `${project.slug} missing source node ${edge.from}`).toBeDefined();
+        expect(toNode, `${project.slug} missing target node ${edge.to}`).toBeDefined();
+        if (fromNode && toNode) {
+          const isOrthogonal = fromNode.row === toNode.row || fromNode.col === toNode.col;
+          expect(
+            isOrthogonal,
+            `${project.slug} non-orthogonal edge ${edge.from}->${edge.to}`
+          ).toBe(true);
+        }
       }
     }
   });
 
-  it('frames Noirskala fork honestly and marks local-only prototypes accurately', () => {
+  it('frames Noirskala upstream ARTEX adaptation honestly and marks controlled engines accurately', () => {
+    const noirApp = PROJECTS.find((p) => p.slug === 'noir-app');
+    expect(noirApp?.domain).toBe('hub');
+    expect(noirApp?.controlledByNoirApp).toBe(false);
+
+    const controlled = PROJECTS.filter((p) => p.domain === 'controlled');
+    expect(controlled).toHaveLength(3);
+    for (const engine of controlled) {
+      expect(engine.controlledByNoirApp).toBe(true);
+    }
+
     const noirskala = PROJECTS.find((p) => p.slug === 'noirskala');
-    expect(noirskala?.status).toBe('fork-localization');
+    expect(noirskala?.status).toBe('fork-adaptation');
     expect(noirskala?.roleNote.en).toContain('ARTEX');
     expect(noirskala?.roleNote.id).toContain('ARTEX');
 
-    const localSlugs = PROJECTS.filter((p) => p.isLocalOnly).map((p) => p.slug);
-    expect(localSlugs).toEqual(['trading-ai', 'collab-ollama']);
-    for (const project of PROJECTS.filter((p) => p.isLocalOnly)) {
-      expect(project.links).toHaveLength(0);
+    for (const project of PROJECTS) {
+      expect(project.isLocalOnly).toBe(false);
+      expect(project.links.length).toBeGreaterThan(0);
     }
+  });
+
+  it('defines complete bilingual ecosystem strengths and limitations', () => {
+    expect(ECOSYSTEM_TRADEOFFS.strengths.en).toHaveLength(4);
+    expect(ECOSYSTEM_TRADEOFFS.strengths.id).toHaveLength(4);
+    expect(ECOSYSTEM_TRADEOFFS.limitations.en).toHaveLength(4);
+    expect(ECOSYSTEM_TRADEOFFS.limitations.id).toHaveLength(4);
   });
 
   it('maintains identical top-level and nested key parity between EN and ID UI copy', () => {
@@ -121,6 +169,7 @@ describe('Portfolio data & antislop copy hygiene', () => {
 
     const validSlugs = new Set(PROJECTS.map((project) => project.slug));
     for (const pillar of CAPABILITY_PILLARS) {
+      expect(pillar.projectSlugs.length).toBeGreaterThan(0);
       for (const slug of pillar.projectSlugs) {
         expect(
           validSlugs.has(slug),

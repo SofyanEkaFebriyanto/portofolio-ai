@@ -1,47 +1,197 @@
-import type { CapabilityPillar, DomainKey, ProjectDossier } from './types';
+import type {
+  CapabilityPillar,
+  DomainKey,
+  EcosystemTradeoff,
+  ProjectDossier,
+} from './types';
 
 export const PROJECTS: readonly ProjectDossier[] = [
   {
     index: '01',
-    slug: 'kantor-ai',
-    name: 'Kantor AI',
-    domain: 'agents',
-    status: 'live',
+    slug: 'noir-app',
+    name: 'Noir App',
+    domain: 'hub',
+    status: 'active',
     featured: 'lead',
     isLocalOnly: false,
+    controlledByNoirApp: false,
+    roleNote: {
+      en: 'Author & Systems Architect',
+      id: 'Penulis & Arsitek Sistem',
+    },
+    tagline: {
+      en: 'Full-voice AI control hub on Armbian STB HG680P with local Obsidian memory and LAN device control',
+      id: 'Pusat kendali AI full-voice di Armbian STB HG680P dengan memori lokal Obsidian dan kontrol perangkat LAN',
+    },
+    summary: {
+      en: 'Inspired by Hermes Agent and operated purely by voice across Web and Android without typing. Its Go noir-brain runs 24/7 on an Armbian STB HG680P homeserver, stores compounding local memory in Obsidian, controls same-router LAN devices, and dispatches commands to Kantor AI, Noir Studio Content Engine, and Noirskala.',
+      id: 'Terinspirasi dari Hermes Agent dan dijalankan penuh dengan suara lewat Web dan Android tanpa mengetik. Backend noir-brain berjalan 24/7 di homeserver Armbian STB HG680P, menyimpan memori lokal di Obsidian yang makin terlatih seiring pemakaian, mengendalikan perangkat dalam satu router, serta mengontrol Kantor AI, Noir Studio Content Engine, dan Noirskala.',
+    },
+    problem: {
+      en: 'Desktop and mobile AI assistants force users to retype repetitive context across sessions, rely on text chat bubbles, and sit isolated from local home network machines and separate specialized AI tools.',
+      id: 'Asisten AI konvensional memaksa pengguna mengetik ulang konteks di setiap obrolan, bergantung pada antarmuka teks, serta terputus dari perangkat jaringan lokal maupun tools AI lain.',
+    },
+    solution: {
+      en: 'Unified three core components (Web + Android full-voice clients, noir-brain in Go on Armbian STB HG680P, and an LLM reasoning core) with a local Obsidian Markdown memory store and direct bridges to same-router devices plus all three connected AI engines.',
+      id: 'Menyatukan tiga komponen utama (klien Web + Android full voice, noir-brain di Go pada Armbian STB HG680P, dan inti LLM) bersama memori lokal Obsidian serta jembatan kendali ke perangkat satu jaringan router dan ketiga engine AI.',
+    },
+    coreComponents: {
+      en: [
+        'Web App + Android App (Full Voice)',
+        'noir-brain Server (Armbian STB HG680P)',
+        'LLM Reasoning Core',
+        'Obsidian Local Memory (Hermes-style)',
+      ],
+      id: [
+        'Web App + App Android (Full Voice)',
+        'Server noir-brain (Armbian STB HG680P)',
+        'Inti Penalaran LLM',
+        'Memori Lokal Obsidian (Ala Hermes)',
+      ],
+    },
+    decisions: {
+      en: [
+        'Deployed noir-brain and all server services 24/7 on an Armbian STB HG680P inside the home router subnet so LAN devices can be reached directly without cloud VPS rent.',
+        'Persisted long-term memory locally in Obsidian Markdown so every retrieved or written fact stays transparent, private on local disk, and avoids re-explaining context in new conversations.',
+        'Exposed structured tool calling so one voice interface operates local machines as well as Kantor AI, Noir Studio Content Engine, and Noirskala.',
+      ],
+      id: [
+        'Men-deploy noir-brain dan seluruh layanan server 24/7 di Armbian STB HG680P dalam subnet router rumah agar perangkat LAN terkendali langsung tanpa biaya sewa VPS.',
+        'Menyimpan memori jangka panjang secara lokal di vault Obsidian sehingga seluruh data yang diambil atau disimpan tetap transparan, aman di mesin lokal, dan obrolan baru tidak perlu mengulang konteks.',
+        'Menyediakan tool calling terstruktur agar satu antarmuka suara mengendalikan mesin lokal sekaligus Kantor AI, Noir Studio Content Engine, dan Noirskala.',
+      ],
+    },
+    strengths: {
+      en: [
+        'Pure voice interaction across Web and Android clients removes keyboard friction during daily machine operation.',
+        'Local Obsidian memory compounds with continued usage while keeping all stored context transparent, private, and reusable across conversations.',
+        '24/7 Armbian STB HG680P hosting bridges home router devices and all three downstream AI engines from one entry point.',
+      ],
+      id: [
+        'Interaksi full voice lewat Web dan Android menghilangkan kebutuhan mengetik saat mengoperasikan sistem harian.',
+        'Memori lokal Obsidian membuat respons makin adaptif seiring pemakaian sambil menjaga seluruh data tetap transparan, aman, dan tidak perlu mengulang konteks.',
+        'Deployment 24/7 di Armbian STB HG680P menjangkau perangkat satu router sekaligus mengendalikan ketiga engine AI dari satu pintu.',
+      ],
+    },
+    limitations: {
+      en: [
+        'Speech-to-text accuracy drops in noisy environments, and exact flags or credentials remain more error-prone by voice than typing.',
+        'Direct LAN device control is limited to machines on the same home router subnet unless a private tunnel or VPN is configured.',
+        'Giving a voice agent direct machine execution requires strict command guards so misheard transcripts do not trigger destructive actions.',
+      ],
+      id: [
+        'Akurasi pengenalan suara menurun di lingkungan bising dan parameter teknis detail tetap lebih rentan salah dengar dibanding mengetik.',
+        'Kendali perangkat lokal terbatas pada jaringan router rumah yang sama jika belum terhubung lewat VPN atau tunnel privat.',
+        'Akses langsung agen suara ke mesin menuntut validasi perintah yang ketat agar salah transkrip tidak mengeksekusi aksi berisiko.',
+      ],
+    },
+    stack: ['Go', 'Flutter', 'WebSocket', 'Armbian STB HG680P', 'Obsidian Memory', 'LLM'],
+    links: [
+      {
+        label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
+        url: 'https://github.com/SofyanEkaFebriyanto/noir-app',
+        kind: 'github',
+      },
+    ],
+    graph: {
+      cols: 4,
+      rows: 2,
+      nodes: [
+        { id: 'voice', label: 'Web + Android', sublabel: 'Full Voice Client', col: 0, row: 0, tone: 'gold' },
+        { id: 'brain', label: 'noir-brain', sublabel: 'Armbian STB HG680P', col: 1, row: 0, tone: 'ok' },
+        { id: 'obsidian', label: 'Obsidian Memory', sublabel: 'Local Private Vault', col: 1, row: 1, tone: 'info' },
+        { id: 'llm', label: 'LLM Core', sublabel: 'Agent Reasoning', col: 2, row: 0, tone: 'info' },
+        { id: 'lan', label: 'LAN Devices', sublabel: 'Home Router Network', col: 3, row: 0, tone: 'default' },
+        { id: 'engines', label: '3 AI Engines', sublabel: 'Kantor, Studio, Skala', col: 2, row: 1, tone: 'gold' },
+      ],
+      edges: [
+        { from: 'voice', to: 'brain', bidirectional: true },
+        { from: 'brain', to: 'obsidian', bidirectional: true },
+        { from: 'brain', to: 'llm', bidirectional: true },
+        { from: 'llm', to: 'lan' },
+        { from: 'llm', to: 'engines' },
+      ],
+    },
+  },
+  {
+    index: '02',
+    slug: 'kantor-ai',
+    name: 'Kantor AI',
+    domain: 'controlled',
+    status: 'live',
+    isLocalOnly: false,
+    controlledByNoirApp: true,
     roleNote: {
       en: 'Author & Systems Builder',
       id: 'Penulis & Arsitek Sistem',
     },
     tagline: {
-      en: '3D isometric multi-agent office orchestration with live runtime telemetry',
-      id: 'Orkestrasi kantor 3D isometrik multi-agent dengan telemetri runtime nyata',
+      en: 'AI agency housing 180+ specialist agents across divisions, controllable via Noir App',
+      id: 'Agensi AI berisi 180+ agent spesialis lintas divisi yang dapat dikontrol lewat Noir App',
     },
     summary: {
-      en: 'Visualizes 156+ active AI agents across 18 divisions in a Three.js isometric office connected to a Python dispatcher and natural-language command panel.',
-      id: 'Memvisualisasikan 156+ AI agent aktif di 18 divisi dalam kantor isometrik Three.js yang terhubung ke dispatcher Python dan panel perintah bahasa natural.',
+      en: 'Operates as a virtual multi-specialist agency storing 180+ dedicated agents across engineering, marketing, analyst, and domain roles around an LLM core. Live runtime states render in a 3D Three.js office and 2D PixiJS stage, and tasks can be dispatched directly from Noir App voice commands.',
+      id: 'Beroperasi layaknya agensi yang menyimpan 180+ agent spesialis dari engineer, marketing, analyst, hingga peran lain dengan LLM sebagai komponen utama. Status runtime tampil langsung di kantor 3D Three.js dan panggung PixiJS, serta dapat diperintah lewat suara dari Noir App.',
     },
     problem: {
-      en: 'Background multi-agent workflows expose only raw terminal logs, making team delegation, bottlenecks, and agent states hard to monitor.',
-      id: 'Alur kerja multi-agent di background biasanya hanya terlihat lewat log terminal, sehingga delegasi tim dan status agent sulit dipantau.',
+      en: 'Single general-purpose prompts dilute domain specialization, while background multi-agent runs expose only raw logs that hide team delegation and runtime status.',
+      id: 'Satu prompt umum mencampur seluruh peran sehingga kualitas spesialis turun, sementara eksekusi multi-agent di background hanya menyisakan log terminal.',
     },
     solution: {
-      en: 'Built a real-time office visualizer in Three.js/WebGL backed by a zero-dependency Python state server, plus a PixiJS/TypeScript variant with Live and 9:16 Director modes.',
-      id: 'Membangun visualizer kantor real-time di Three.js/WebGL dengan server state Python tanpa dependensi, ditambah varian PixiJS/TypeScript untuk mode Live dan Director 9:16.',
+      en: 'Structured 180+ specialist agent definitions around an LLM dispatcher paired with a Three.js 3D isometric office, PixiJS 9:16 Director mode, and a command API reachable from both web and Noir App.',
+      id: 'Menyusun 180+ definisi agent spesialis di atas dispatcher LLM yang terhubung ke kantor isometrik Three.js, mode Director 9:16 PixiJS, dan API perintah dari web maupun Noir App.',
+    },
+    coreComponents: {
+      en: [
+        'LLM Agency Core',
+        '180+ Specialist Agents (Engineering, Marketing, Analyst, etc.)',
+        'Three.js 3D Office & PixiJS Director Stage',
+        'Noir App Voice Control Bridge',
+      ],
+      id: [
+        'Inti Agensi LLM',
+        '180+ Agent Spesialis (Engineer, Marketing, Analyst, dll.)',
+        'Kantor 3D Three.js & Stage Director PixiJS',
+        'Jembatan Kontrol Suara Noir App',
+      ],
     },
     decisions: {
       en: [
-        'Mapped real agent tool states (working, reading, running, idle, waiting, done) directly to 3D chibi animations instead of looping fake motion.',
-        'Separated live backend snapshots from procedural ambient mode so stale or empty feeds are visually honest.',
-        'Added a natural-language "Command to Noir" queue matched against division personas via scheduled dispatch.',
+        'Cataloged 180+ role-scoped agent personas (engineering, marketing, analyst, and operations) routed by an LLM command dispatcher.',
+        'Mapped real runtime tool states directly to 3D and 2D character animations instead of decorative idle loops.',
+        'Accepted natural-language and voice commands from both the web panel and Noir App so agency tasks start hands-free.',
       ],
       id: [
-        'Memetakan status tool nyata agent (working, reading, running, idle, waiting, done) langsung ke animasi 3D, bukan gerak dekoratif.',
-        'Memisahkan snapshot backend live dari mode ambient prosedural agar kondisi data kosong tetap terbaca jujur.',
-        'Menambahkan antrean "Perintah ke Noir" berbahasa natural yang dicocokkan ke persona tiap divisi oleh dispatcher.',
+        'Mengorganisasi 180+ persona agent spesialis (engineer, marketing, analyst, dan divisi lain) yang diarahkan dispatcher LLM.',
+        'Memetakan status tool runtime nyata langsung ke animasi 3D/2D alih-alih gerak dekoratif.',
+        'Menerima perintah dari panel web maupun suara via Noir App sehingga delegasi ke agensi berjalan cepat.',
       ],
     },
-    stack: ['Three.js', 'WebGL', 'Python stdlib', 'TypeScript', 'PixiJS'],
+    strengths: {
+      en: [
+        'Separates 180+ specialist roles cleanly so engineering, marketing, and analytical tasks avoid prompt interference.',
+        'Visualizes live runtime delegation across divisions in Three.js 3D and PixiJS Director views.',
+        'Dispatches tasks directly via voice through Noir App alongside the standalone web command panel.',
+      ],
+      id: [
+        'Memisahkan 180+ peran spesialis sehingga tugas engineering, marketing, dan analisis tidak saling tumpang tindih dalam satu prompt.',
+        'Memvisualisasikan alur delegasi dan status aktif agent secara real-time di stage 3D Three.js maupun PixiJS.',
+        'Dapat diperintah langsung lewat suara via Noir App maupun panel komando web.',
+      ],
+    },
+    limitations: {
+      en: [
+        'Coordinating multiple specialist personas increases LLM token consumption, latency, and occasional overlapping outputs.',
+        'Engineering and marketing outputs from autonomous agents still require human review before production release.',
+        'WebGL 3D office rendering consumes noticeable GPU and battery resources on low-end mobile devices.',
+      ],
+      id: [
+        'Orkestrasi banyak persona spesialis menaikkan konsumsi token LLM, latensi respons, dan risiko output antar-agent tumpang tindih.',
+        'Hasil kerja agent di bidang teknis maupun marketing tetap memerlukan verifikasi manusia sebelum dipakai.',
+        'Rendering kantor 3D WebGL cukup berat bagi GPU dan baterai perangkat mobile kelas bawah.',
+      ],
+    },
+    stack: ['LLM', 'Three.js', 'WebGL', 'Python', 'TypeScript', 'PixiJS'],
     links: [
       {
         label: { en: 'Open Live Office', id: 'Buka Kantor Live' },
@@ -63,83 +213,17 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'cmd', label: 'NL Command', sublabel: 'POST /api/commands', col: 0, row: 0, tone: 'gold' },
-        { id: 'disp', label: 'Dispatcher', sublabel: 'Python + Personas', col: 1, row: 0, tone: 'ok' },
-        { id: 'snap', label: 'Snapshot API', sublabel: '156+ Agents / 18 Divs', col: 2, row: 0 },
-        { id: 'office', label: '3D Isometric UI', sublabel: 'Three.js / WebGL', col: 3, row: 0, tone: 'gold' },
-        { id: 'pixi', label: 'Director Mode', sublabel: 'PixiJS 9:16', col: 3, row: 1, tone: 'info' },
+        { id: 'cmd', label: 'Noir App / Web', sublabel: 'Voice or NL Command', col: 0, row: 0, tone: 'gold' },
+        { id: 'llm', label: 'LLM Agency Core', sublabel: '180+ Specialists', col: 1, row: 0, tone: 'ok' },
+        { id: 'snap', label: 'State Snapshot', sublabel: 'Division Telemetry', col: 2, row: 0, tone: 'info' },
+        { id: 'office', label: '3D Office UI', sublabel: 'Three.js / WebGL', col: 3, row: 0, tone: 'gold' },
+        { id: 'pixi', label: 'Director Mode', sublabel: 'PixiJS 9:16 Stage', col: 2, row: 1, tone: 'default' },
       ],
       edges: [
-        { from: 'cmd', to: 'disp' },
-        { from: 'disp', to: 'snap' },
+        { from: 'cmd', to: 'llm' },
+        { from: 'llm', to: 'snap' },
         { from: 'snap', to: 'office' },
         { from: 'snap', to: 'pixi' },
-      ],
-    },
-  },
-  {
-    index: '02',
-    slug: 'noir-app',
-    name: 'Noir App',
-    domain: 'voice-media',
-    status: 'active',
-    featured: 'companion',
-    isLocalOnly: false,
-    roleNote: {
-      en: 'Author & Systems Architect',
-      id: 'Penulis & Arsitek Sistem',
-    },
-    tagline: {
-      en: 'Zero-text voice-to-voice AI companion with a 24/7 Go brain and Flutter body',
-      id: 'Asisten suara full voice-to-voice tanpa teks dengan otak Go 24/7 dan aplikasi Flutter',
-    },
-    summary: {
-      en: 'Follows a single-brain, multi-body architecture: noir-brain runs 24/7 on Armbian STB in Go with SQLite memory, paired with a Flutter voice mobile client.',
-      id: 'Menggunakan arsitektur satu otak banyak badan: noir-brain berjalan 24/7 di STB Armbian dengan Go + SQLite memory, terhubung ke klien suara Flutter.',
-    },
-    problem: {
-      en: 'Most mobile AI assistants force users into chat bubbles and typing, breaking hands-free conversational flow.',
-      id: 'Sebagian besar asisten AI mobile masih memaksa interaksi lewat teks dan chat bubble, memutus alur bicara langsung.',
-    },
-    solution: {
-      en: 'Designed a pure voice-to-voice loop ("Hey Noir" wake word, on-device STT, sentence-streamed TTS, and 4-state avatar) decoupled over WebSockets to a persistent Go backend.',
-      id: 'Merancang loop voice-to-voice murni (wake word "Hey Noir", STT on-device, TTS per kalimat, avatar 4 status) yang terhubung lewat WebSocket ke backend Go.',
-    },
-    decisions: {
-      en: [
-        'Split brain (noir-brain in Go/Gin) from body (noir-mobile in Flutter) so future hardware robots can share the same memory and persona.',
-        'Implemented Hermes-style SQLite fact consolidation, daily notes, and vault export directly inside the Go backend.',
-        'Added opencode-inspired file/search toolsets and voice guards for reliable hands-free execution.',
-      ],
-      id: [
-        'Memisahkan otak (noir-brain di Go/Gin) dari badan (noir-mobile di Flutter) agar perangkat fisik di masa depan bisa memakai memori yang sama.',
-        'Mengimplementasikan konsolidasi fakta SQLite, daily notes, dan export vault ala Hermes langsung di backend Go.',
-        'Menambahkan toolset file/search ala opencode dan voice guard untuk eksekusi suara yang aman.',
-      ],
-    },
-    stack: ['Go', 'Gin', 'WebSocket', 'Flutter', 'SQLite'],
-    links: [
-      {
-        label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
-        url: 'https://github.com/SofyanEkaFebriyanto/noir-app',
-        kind: 'github',
-      },
-    ],
-    graph: {
-      cols: 4,
-      rows: 2,
-      nodes: [
-        { id: 'wake', label: 'noir-mobile', sublabel: 'Flutter + Wake Word', col: 0, row: 0, tone: 'gold' },
-        { id: 'ws', label: 'WebSocket Bus', sublabel: 'Events + Audio Stream', col: 1, row: 0 },
-        { id: 'brain', label: 'noir-brain', sublabel: 'Go + Gin (24/7 STB)', col: 2, row: 0, tone: 'ok' },
-        { id: 'mem', label: 'SQLite Memory', sublabel: 'Facts + Toolset', col: 3, row: 0, tone: 'info' },
-        { id: 'avatar', label: 'Voice + Avatar', sublabel: 'Sentence TTS (4 states)', col: 0, row: 1 },
-      ],
-      edges: [
-        { from: 'wake', to: 'ws' },
-        { from: 'ws', to: 'brain' },
-        { from: 'brain', to: 'mem' },
-        { from: 'ws', to: 'avatar' },
       ],
     },
   },
@@ -147,43 +231,81 @@ export const PROJECTS: readonly ProjectDossier[] = [
     index: '03',
     slug: 'noirstudio-content-engine',
     name: 'Noir Studio Content Engine',
-    domain: 'voice-media',
+    domain: 'controlled',
     status: 'active',
-    featured: 'companion',
     isLocalOnly: false,
+    controlledByNoirApp: true,
     roleNote: {
       en: 'Author & Pipeline Engineer',
       id: 'Penulis & Engineer Pipeline',
     },
     tagline: {
-      en: 'Code-first video production engine turning TypeScript episode specs into mastered films',
-      id: 'Engine produksi video berbasis kode yang mengubah spec TypeScript menjadi film siap tayang',
+      en: 'Creator production engine uniting script, voiceover, and an LLM architect under Noir App control',
+      id: 'Engine produksi konten kreator yang menyatukan naskah, voiceover, dan arsitek LLM via Noir App',
     },
     summary: {
-      en: 'Compiles typed episode.ts specs into frame-accurate Remotion motion graphics with 20 studio shots, 126 motion recipes, AI voiceovers, loudness mastering, and Zernio publishing.',
-      id: 'Mengompilasi spec episode.ts menjadi motion graphics Remotion presisi frame dengan 20 studio shot, 126 motion recipe, voiceover AI, loudness mastering, dan publish Zernio.',
+      en: 'Built for content creators with three core pillars: script structuring (naskah), voiceover alignment, and an LLM acting as both brain and architect. Typed episode.ts specs compile into frame-accurate Remotion motion graphics with loudness mastering and Noir App voice trigger support.',
+      id: 'Dirancang untuk content creator dengan komponen utama naskah, voiceover, dan LLM sebagai otak sekaligus arsiteknya. Spec episode.ts dikompilasi menjadi motion graphics Remotion presisi frame lengkap dengan mastering audio serta dapat dikendalikan lewat Noir App.',
     },
     problem: {
-      en: 'Manual timeline editing breaks whenever script copy changes, causing captions, audio cues, and aspect-ratio exports to drift apart.',
-      id: 'Editing timeline manual memakan waktu ulang tiap naskah berubah dan sering membuat subtitle, audio cue, dan format platform tidak sinkron.',
+      en: 'Manual timeline editing fractures whenever script wording changes, forcing creators to re-align captions, voiceover timing, and motion cues repeatedly.',
+      id: 'Editing timeline manual mudah berantakan setiap kali naskah direvisi sehingga subtitle, voiceover, dan cue animasi harus disesuaikan ulang.',
     },
     solution: {
-      en: 'Treated every film as typed data in TypeScript: timeline, captions, sound cues, loudness mastering, and social publishing payloads all derive from one episode spec.',
-      id: 'Memperlakukan setiap video sebagai data terstruktur TypeScript: timeline, caption, cue audio, mastering suara, dan payload publish berasal dari satu file spec.',
+      en: 'Placed an LLM architect ahead of typed TypeScript episode specs so scripts, voiceover audio tracks, 20 studio shots, and 126 motion recipes compile deterministically in Remotion and can be triggered from Noir App.',
+      id: 'Menempatkan arsitek LLM di hulu spec TypeScript agar naskah, trek voiceover, 20 studio shot, dan 126 motion recipe dikompilasi secara deterministik di Remotion dan dapat dipicu dari Noir App.',
+    },
+    coreComponents: {
+      en: [
+        'Script Engine (Naskah)',
+        'Voiceover Pipeline (ElevenLabs + Mastering)',
+        'LLM Brain & Architect',
+        'Noir App Voice Control Bridge',
+      ],
+      id: [
+        'Engine Naskah & Struktur Cerita',
+        'Pipeline Voiceover (ElevenLabs + Mastering)',
+        'LLM sebagai Otak & Arsitek',
+        'Jembatan Kontrol Suara Noir App',
+      ],
     },
     decisions: {
       en: [
-        'Built 20 reusable studio shots and integrated 126 motion recipes from video-shotcraft inside Remotion.',
-        'Automated narration alignment and soundtrack cues using ElevenLabs and AI Studio voiceover imports.',
-        'Paired with noir-video-workflow for 9:16 pixel-art narrated episodes generated via Claude Code.',
+        'Paired typed episode.ts specs with an LLM architect so script edits propagate cleanly across motion timing and captions.',
+        'Synchronized voiceover alignment, loudness normalization, 20 reusable studio shots, and 126 motion recipes inside Remotion.',
+        'Exposed episode production triggers to Noir App so creators can initiate content workflows via voice.',
       ],
       id: [
-        'Membangun 20 studio shot reusable dan mengintegrasikan 126 motion recipe dari video-shotcraft di Remotion.',
-        'Mengotomatiskan alignment narasi dan cue musik menggunakan ElevenLabs serta import voiceover AI Studio.',
-        'Dilengkapi noir-video-workflow untuk produksi episode pixel-art bernarasi 9:16 lewat Claude Code.',
+        'Memadukan spec TypeScript episode.ts dengan arsitek LLM agar revisi naskah otomatis selaras dengan timing visual dan caption.',
+        'Menyelaraskan alignment voiceover, normalisasi loudness, 20 studio shot reusable, dan 126 motion recipe di Remotion.',
+        'Membuka trigger produksi episode ke Noir App agar kreator dapat memulai alur konten melalui suara.',
       ],
     },
-    stack: ['TypeScript', 'Remotion', 'Python', 'ElevenLabs', 'Zernio'],
+    strengths: {
+      en: [
+        'Keeps scripts, voiceover tracks, captions, and Remotion shot timing synchronized in one typed source of truth.',
+        'LLM brain plus 20 studio shots and 126 motion recipes cuts repetitive timeline assembly for creators.',
+        'Accepts voice-triggered briefs and render commands directly from Noir App.',
+      ],
+      id: [
+        'Menjaga naskah, voiceover, subtitle, dan timing Remotion tetap sinkron dalam satu sumber spec TypeScript.',
+        'Peran LLM sebagai otak bersama 20 studio shot dan 126 motion recipe memangkas kerja editing timeline berulang.',
+        'Dapat menerima brief dan memicu produksi langsung dari perintah suara Noir App.',
+      ],
+    },
+    limitations: {
+      en: [
+        'Narrative taste, pacing judgment, and final visual review still depend on human creative direction.',
+        'Script generation and voiceover output rely on external LLM and TTS service availability and quotas.',
+        'Frame-accurate Remotion rendering demands noticeably more CPU resources than lightweight template video tools.',
+      ],
+      id: [
+        'Rasa cerita, tempo penyampaian, dan kurasi akhir video tetap membutuhkan arahan kreator manusia.',
+        'Kualitas dan kelancaran produksi bergantung pada kuota serta kestabilan layanan TTS dan LLM eksternal.',
+        'Render video Remotion presisi frame memakan CPU lebih besar dibanding editor template instan.',
+      ],
+    },
+    stack: ['TypeScript', 'Remotion', 'LLM', 'Voiceover / ElevenLabs', 'Python', 'Zernio'],
     links: [
       {
         label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
@@ -195,248 +317,99 @@ export const PROJECTS: readonly ProjectDossier[] = [
       cols: 4,
       rows: 2,
       nodes: [
-        { id: 'spec', label: 'episode.ts', sublabel: 'Typed Film Spec', col: 0, row: 0, tone: 'gold' },
-        { id: 'remotion', label: 'Remotion Engine', sublabel: '20 Shots + 126 Recipes', col: 1, row: 0, tone: 'ok' },
-        { id: 'vo', label: 'Voice & Audio', sublabel: 'ElevenLabs + Mastering', col: 1, row: 1, tone: 'info' },
-        { id: 'master', label: 'Loudness Master', sublabel: 'Captions + Cue Sync', col: 2, row: 0 },
-        { id: 'pub', label: 'Zernio Publish', sublabel: 'Multi-Platform Output', col: 3, row: 0, tone: 'gold' },
+        { id: 'trigger', label: 'Noir App / Brief', sublabel: 'Voice or Spec Input', col: 0, row: 0, tone: 'gold' },
+        { id: 'llm', label: 'LLM Architect', sublabel: 'Brain & Story Spec', col: 1, row: 0, tone: 'ok' },
+        { id: 'script', label: 'Script & Visuals', sublabel: 'Naskah + Remotion', col: 2, row: 0, tone: 'default' },
+        { id: 'vo', label: 'Voiceover Track', sublabel: 'Narration & Loudness', col: 2, row: 1, tone: 'info' },
+        { id: 'pub', label: 'Mastered Output', sublabel: 'Creator Publish', col: 3, row: 0, tone: 'gold' },
       ],
       edges: [
-        { from: 'spec', to: 'remotion' },
-        { from: 'spec', to: 'vo' },
-        { from: 'remotion', to: 'master' },
-        { from: 'vo', to: 'master' },
-        { from: 'master', to: 'pub' },
+        { from: 'trigger', to: 'llm' },
+        { from: 'llm', to: 'script' },
+        { from: 'script', to: 'vo', bidirectional: true },
+        { from: 'script', to: 'pub' },
       ],
     },
   },
   {
     index: '04',
-    slug: 'otnay-agent',
-    name: 'OTNAY Agent',
-    domain: 'agents',
-    status: 'active',
-    isLocalOnly: false,
-    roleNote: {
-      en: 'Author & Workflow Designer',
-      id: 'Penulis & Perancang Workflow',
-    },
-    tagline: {
-      en: 'Role-isolated Hermes editorial agent system for literary brand @catatan.otnay',
-      id: 'Sistem kerja redaksi AI berbasis Hermes dengan isolasi peran untuk @catatan.otnay',
-    },
-    summary: {
-      en: 'Structures a full editorial newsroom inside Hermes Agent with 21 command skills, 4 calibrated voices, persistent taste rules, and dual writing paths.',
-      id: 'Menyusun struktur ruang redaksi di Hermes Agent dengan 21 skill perintah, 4 voice terkalibrasi, aturan taste persisten, dan dua jalur penulisan.',
-    },
-    problem: {
-      en: 'Single-prompt writing assistants mix brainstorming, drafting, and critique in one context, producing generic literary tone.',
-      id: 'Asisten penulisan satu-prompt mencampur riset, penulisan, dan kritik dalam satu konteks sehingga suara tulisan terasa generik.',
-    },
-    solution: {
-      en: 'Enforced strict "one skill = one role" isolation across 21 commands (/challenge, /commission, /idea, etc.) backed by explicit brand taste and memory files.',
-      id: 'Menerapkan isolasi ketat "satu skill = satu peran" pada 21 command (/challenge, /commission, /idea, dll.) yang ditopang dokumen taste dan memori.',
-    },
-    decisions: {
-      en: [
-        'Separated four distinct editorial registers: Companion, Editorial, Reflection, and Story.',
-        'Defined both top-down (editorial brief to draft) and bottom-up (spark to developed piece) pipelines.',
-        'Encoded anti-manifesto guardrails and reader pattern specs so outputs stay consistent across sessions.',
-      ],
-      id: [
-        'Memisahkan empat register editorial: Companion, Editorial, Reflection, dan Story.',
-        'Mendefinisikan dua jalur kerja: top-down (brief redaksi ke naskah) dan bottom-up (spark ke karya utuh).',
-        'Menanamkan aturan anti-manifesto dan reader pattern agar karakter tulisan konsisten lintas sesi.',
-      ],
-    },
-    stack: ['Hermes Agent', 'Prompt Skills', 'Markdown Specs', 'Editorial Memory'],
-    links: [
-      {
-        label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
-        url: 'https://github.com/SofyanEkaFebriyanto/otnay-agent',
-        kind: 'github',
-      },
-    ],
-    graph: {
-      cols: 4,
-      rows: 2,
-      nodes: [
-        { id: 'spark', label: 'Dual Intake', sublabel: 'Top-Down / Bottom-Up', col: 0, row: 0, tone: 'gold' },
-        { id: 'router', label: 'Hermes Router', sublabel: '1 Skill = 1 Role', col: 1, row: 0, tone: 'ok' },
-        { id: 'skills', label: '21 Core Skills', sublabel: '/idea /challenge /edit', col: 2, row: 0 },
-        { id: 'voice', label: 'Brand & Memory', sublabel: '4 Voices + Taste Specs', col: 2, row: 1, tone: 'info' },
-        { id: 'out', label: '@catatan.otnay', sublabel: 'Published Literary Output', col: 3, row: 0, tone: 'gold' },
-      ],
-      edges: [
-        { from: 'spark', to: 'router' },
-        { from: 'router', to: 'skills' },
-        { from: 'voice', to: 'skills' },
-        { from: 'skills', to: 'out' },
-      ],
-    },
-  },
-  {
-    index: '05',
-    slug: 'trading-ai',
-    name: 'Trading AI: XAUUSD RSI Gatekeeper',
-    domain: 'ml-infra',
-    status: 'local-rd',
-    isLocalOnly: true,
-    roleNote: {
-      en: 'Author & Quant Researcher (local private prototype)',
-      id: 'Penulis & Peneliti Quant (prototipe lokal privat)',
-    },
-    tagline: {
-      en: 'Random Forest signal filter for M5/M1 XAUUSD RSI mean-reversion entries',
-      id: 'Filter sinyal Random Forest untuk strategi mean-reversion RSI M5/M1 di XAUUSD',
-    },
-    summary: {
-      en: 'Acts as an ML gatekeeper on top of an explicit M5/M1 RSI 21 (30/70) strategy, using 2024 and 2025 XAUUSD M1 datasets to filter low-probability entries during strong trends.',
-      id: 'Berfungsi sebagai gatekeeper ML di atas aturan RSI 21 M5/M1 (30/70) dengan dataset XAUUSD M1 2024 dan 2025 untuk menyaring sinyal palsu saat tren kuat.',
-    },
-    problem: {
-      en: 'Mean-reversion RSI triggers fail repeatedly when gold enters strong directional trends and stays oversold or overbought.',
-      id: 'Sinyal mean-reversion RSI sering menghasilkan false signal beruntun saat harga emas berada dalam tren searah yang kuat.',
-    },
-    solution: {
-      en: 'Kept signal timing deterministic via M5/M1 RSI rules and trained a Random Forest classifier (rf_gatekeeper.pkl) to score market context and block weak entries.',
-      id: 'Mempertahankan aturan pemicu RSI M5/M1 yang terukur, lalu melatih model Random Forest (rf_gatekeeper.pkl) untuk menilai konteks pasar sebelum eksekusi.',
-    },
-    decisions: {
-      en: [
-        'Restricted ML strictly to binary trade gating instead of opaque end-to-end price prediction.',
-        'Built modular Python stages: data_fetcher, feature_engineering, strategy_logic, train_model, and retrain_pipeline.',
-        'Kept training data and model artifacts private in local R&D without publishing unverified return claims.',
-      ],
-      id: [
-        'Membatasi peran ML hanya sebagai gatekeeper probabilitas, bukan prediksi harga kotak hitam.',
-        'Memisahkan pipeline Python secara modular: data_fetcher, feature_engineering, strategy_logic, train_model, dan retrain_pipeline.',
-        'Menjaga dataset dan artefak model tetap di repositori lokal privat tanpa klaim profit yang tidak terverifikasi.',
-      ],
-    },
-    stack: ['Python', 'scikit-learn', 'Random Forest', 'XAUUSD M1 Data'],
-    links: [],
-    graph: {
-      cols: 4,
-      rows: 2,
-      nodes: [
-        { id: 'feed', label: 'XAUUSD M1/M5', sublabel: '2024 & 2025 OHLC', col: 0, row: 0 },
-        { id: 'rsi', label: 'RSI 21 Rule', sublabel: 'M5 Context + M1 Trigger', col: 1, row: 0, tone: 'gold' },
-        { id: 'feat', label: 'Feature Pipeline', sublabel: 'feature_engineering.py', col: 2, row: 0, tone: 'info' },
-        { id: 'rf', label: 'RF Gatekeeper', sublabel: 'rf_gatekeeper.pkl', col: 3, row: 0, tone: 'ok' },
-        { id: 'retrain', label: 'Retrain Loop', sublabel: 'retrain_pipeline.py', col: 2, row: 1 },
-      ],
-      edges: [
-        { from: 'feed', to: 'rsi' },
-        { from: 'rsi', to: 'feat' },
-        { from: 'feat', to: 'rf' },
-        { from: 'retrain', to: 'rf' },
-      ],
-    },
-  },
-  {
-    index: '06',
-    slug: 'obsidian-vault',
-    name: 'Obsidian AI Second-Brain Vault',
-    domain: 'agents',
-    status: 'active',
-    isLocalOnly: false,
-    roleNote: {
-      en: 'Author & System Maintainer',
-      id: 'Penulis & Pengelola Sistem',
-    },
-    tagline: {
-      en: 'Structured knowledge graph and JavaScript/Python automation for AI agent memory',
-      id: 'Graf pengetahuan terstruktur dan otomasi JavaScript/Python untuk memori AI agent',
-    },
-    summary: {
-      en: 'Organizes projects, architectural decisions, daily logs, and resources into an agent-readable Obsidian vault backed by custom JavaScript and Python indexing helpers.',
-      id: 'Mengelola proyek, catatan keputusan arsitektur, daily log, dan riset dalam vault Obsidian yang terbaca agent melalui helper JavaScript dan Python.',
-    },
-    problem: {
-      en: 'Coding agents lose project context, past trade-offs, and recurring decisions whenever a session resets.',
-      id: 'Agent coding kehilangan konteks proyek, alasan keputusan teknis, dan pelajaran sebelumnya setiap kali sesi baru dimulai.',
-    },
-    solution: {
-      en: 'Maintained a disciplined PARA + Decisions + Daily + Agent folder layout paired with scripts for vault indexing, health checks, and session capture.',
-      id: 'Menyusun struktur folder PARA + Decisions + Daily + Agent yang dipadukan dengan skrip pengindeksan, pemeriksaan konsistensi, dan log sesi.',
-    },
-    decisions: {
-      en: [
-        'Separated immutable decision logs (300 Decisions) from active boards and daily operational context.',
-        'Automated vault maintenance and retrieval scripts in JavaScript and Python.',
-        'Integrated directly with Noir App and agent workflows for cross-session fact consolidation.',
-      ],
-      id: [
-        'Memisahkan catatan keputusan (300 Decisions) dari board aktif dan konteks harian.',
-        'Mengotomatiskan skrip pemeliharaan dan pencarian vault menggunakan JavaScript dan Python.',
-        'Terintegrasi dengan Noir App dan alur agent untuk konsolidasi fakta lintas sesi.',
-      ],
-    },
-    stack: ['JavaScript', 'Python', 'Obsidian', 'Markdown Graph'],
-    links: [
-      {
-        label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
-        url: 'https://github.com/SofyanEkaFebriyanto/obsidian-vault',
-        kind: 'github',
-      },
-    ],
-    graph: {
-      cols: 4,
-      rows: 1,
-      nodes: [
-        { id: 'inbox', label: '00 Inbox & Daily', sublabel: 'Session Capture', col: 0, row: 0 },
-        { id: 'para', label: '100-300 PARA', sublabel: 'Projects + Decisions', col: 1, row: 0, tone: 'gold' },
-        { id: 'scripts', label: 'JS / Py Scripts', sublabel: 'Health & Retrieval', col: 2, row: 0, tone: 'info' },
-        { id: 'agent', label: 'Agent Memory', sublabel: 'Cross-Session Context', col: 3, row: 0, tone: 'ok' },
-      ],
-      edges: [
-        { from: 'inbox', to: 'para' },
-        { from: 'para', to: 'scripts' },
-        { from: 'scripts', to: 'agent' },
-      ],
-    },
-  },
-  {
-    index: '07',
     slug: 'noirskala',
     name: 'Noirskala',
-    domain: 'ml-infra',
-    status: 'fork-localization',
+    domain: 'controlled',
+    status: 'fork-adaptation',
     isLocalOnly: false,
+    controlledByNoirApp: true,
     roleNote: {
-      en: 'Fork, Brand Adaptation & ID/EN Localization (upstream ARTEX)',
-      id: 'Fork, Adaptasi Brand & Lokalisasi ID/EN (upstream ARTEX)',
+      en: 'Active Adaptation & Extension (upstream ARTEX)',
+      id: 'Adaptasi & Pengembangan Aktif (upstream ARTEX)',
     },
     tagline: {
-      en: 'Autonomous AI penetration testing UI adaptation with Go backend and asset coverage graph',
-      id: 'Adaptasi sistem AI penetration testing otonom dengan backend Go dan graf cakupan aset',
+      en: 'LLM penetration testing platform targeting vibe-coded websites and bug bounty workflows',
+      id: 'Tools penetration testing berbasis LLM untuk mencari celah website hasil vibe coding dan bug bounty',
     },
     summary: {
-      en: 'Full-stack Go + Next.js autonomous security testing platform adapted and rebranded from upstream ARTEX, adding bilingual Indonesian/English UI switching and clean residual refactoring.',
-      id: 'Platform pengujian keamanan otonom Go + Next.js yang diadaptasi dari upstream ARTEX dengan penambahan language switcher Bahasa Indonesia/Inggris dan pembersihan rebrand.',
+      en: 'Adapted from upstream ARTEX into a security testing tool focused on finding vulnerabilities in vibe-coded web apps and supporting bug bounty hunting. Combines an LLM security core, Go scan execution, PostgreSQL evidence tracking, bilingual ID/EN UI, and Noir App voice control.',
+      id: 'Dikembangkan dari basis upstream ARTEX menjadi platform penetration testing yang berfokus mencari kerentanan pada website hasil vibe coding sekaligus menunjang aktivitas bug bounty. Menggabungkan inti LLM, mesin Go, PostgreSQL, UI bilingual ID/EN, dan kontrol suara lewat Noir App.',
     },
     problem: {
-      en: 'Security dashboards are complex for local Indonesian teams when every finding, bucket review, and execution trace exists only in a single upstream language.',
-      id: 'Dashboard keamanan sulit dipakai secara optimal oleh tim lokal ketika seluruh string temuan dan eksekusi hanya tersedia dalam satu bahasa upstream.',
+      en: 'Rapidly shipped vibe-coded websites frequently expose misconfigured auth, leaked endpoints, and fragile input validation, while manual recon across targets slows down bug bounty triage.',
+      id: 'Banyak website hasil vibe coding dirilis cepat dengan celah autentikasi, endpoint terekspos, dan validasi input yang lemah, sementara pemetaan manual memperlambat proses bug bounty.',
     },
     solution: {
-      en: 'Maintained the Go backend, PostgreSQL persistence, and force-directed asset coverage graph while engineering complete ID/EN i18n localization and Noirskala brand isolation.',
-      id: 'Mempertahankan backend Go, PostgreSQL, dan graf aset force-directed sambil membangun lokalisasi penuh ID/EN serta adaptasi identitas Noirskala.',
+      en: 'Maintained the ARTEX Go backend, PostgreSQL findings store, and asset coverage graph while orienting the LLM core toward vibe-coded application vulnerabilities, full ID/EN UI switching, and Noir App remote command triggers.',
+      id: 'Mempertahankan backend Go, penyimpanan temuan PostgreSQL, dan graf aset dari ARTEX sambil mengarahkan inti LLM untuk audit kerentanan web hasil vibe coding, antarmuka ID/EN, dan pemicu perintah dari Noir App.',
+    },
+    coreComponents: {
+      en: [
+        'LLM Security Core',
+        'Vibe-Coded Web & Bug Bounty Scanner (Go)',
+        'PostgreSQL Evidence Store & Asset Coverage Graph',
+        'Noir App Voice Control Bridge',
+      ],
+      id: [
+        'Inti Keamanan LLM',
+        'Scanner Web Vibe Coding & Bug Bounty (Go)',
+        'Penyimpanan Bukti PostgreSQL & Graf Cakupan Aset',
+        'Jembatan Kontrol Suara Noir App',
+      ],
     },
     decisions: {
       en: [
-        'Explicitly documented upstream ARTEX lineage and verified zero leftover upstream naming.',
-        'Translated execution traces, bucket review strings, and findings views into bilingual ID/EN with a runtime switcher.',
-        'Preserved force-directed asset coverage visualization and Docker deployment workflows.',
+        'Explicitly preserved upstream ARTEX architectural lineage while adapting probes and LLM prompts for common vibe-coded app weaknesses and bug bounty recon.',
+        'Kept bilingual Indonesian/English UI coverage across findings, bucket reviews, and execution traces alongside the force-directed asset coverage graph.',
+        'Integrated target launch and status inspection hooks so authorized scans can be triggered via Noir App.',
       ],
       id: [
-        'Mendokumentasikan asal upstream ARTEX secara terbuka serta memverifikasi kebersihan rebrand.',
-        'Menerjemahkan string execution trace, bucket review, dan findings ke ID/EN dengan switcher UI.',
-        'Mempertahankan visualisasi graf cakupan aset force-directed dan konfigurasi Docker.',
+        'Mendokumentasikan asal upstream ARTEX secara terbuka sambil mengarahkan prompt LLM dan probe untuk celah khas aplikasi vibe coding serta bug bounty.',
+        'Menjaga cakupan UI bilingual Indonesia/Inggris pada findings, bucket review, dan execution trace bersama graf cakupan aset force-directed.',
+        'Menghubungkan pemicu scan dan pengecekan status target agar pengujian berizin bisa dikontrol lewat Noir App.',
       ],
     },
-    stack: ['Go', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+    strengths: {
+      en: [
+        'Targets recurring misconfigurations common in vibe-coded web apps to speed up early bug bounty triage.',
+        'Combines an LLM security core with Go execution speed, PostgreSQL evidence logs, ID/EN localization, and a visual asset coverage graph.',
+        'Supports hands-free scan initiation and status checks through Noir App.',
+      ],
+      id: [
+        'Terfokus pada pola salah konfigurasi yang sering muncul di website hasil vibe coding untuk mempercepat triase bug bounty.',
+        'Menggabungkan penalaran LLM dengan backend Go, pencatatan bukti PostgreSQL, UI bilingual ID/EN, dan graf cakupan aset.',
+        'Memungkinkan inisiasi dan pemantauan scan pada target berizin langsung dari Noir App.',
+      ],
+    },
+    limitations: {
+      en: [
+        'LLM-guided probes can yield false positives or miss complex business-logic vulnerabilities, so manual pentester verification remains essential.',
+        'Operation is strictly restricted to owned assets or explicitly authorized bug bounty scopes.',
+        'Running the full Go, Next.js, PostgreSQL, and Docker stack is heavier to deploy than standalone single-binary CLI scanners.',
+      ],
+      id: [
+        'Pemindaian berbantuan LLM tetap dapat menghasilkan false positive atau melewatkan celah business-logic yang halus sehingga verifikasi manual wajib dilakukan.',
+        'Penggunaan hanya diperuntukkan bagi aset milik sendiri atau target dengan izin scope bug bounty yang sah.',
+        'Stack Go, Next.js, PostgreSQL, dan Docker lebih berat dijalankan dibanding scanner CLI tunggal.',
+      ],
+    },
+    stack: ['LLM', 'Go', 'Next.js', 'TypeScript', 'PostgreSQL', 'Docker'],
     links: [
       {
         label: { en: 'GitHub Repository', id: 'Repositori GitHub' },
@@ -446,74 +419,19 @@ export const PROJECTS: readonly ProjectDossier[] = [
     ],
     graph: {
       cols: 4,
-      rows: 1,
+      rows: 2,
       nodes: [
-        { id: 'ui', label: 'Next.js UI', sublabel: 'ID/EN Switcher', col: 0, row: 0, tone: 'info' },
-        { id: 'go', label: 'Go Backend', sublabel: 'Agent & Guard', col: 1, row: 0, tone: 'ok' },
-        { id: 'pg', label: 'PostgreSQL', sublabel: 'Findings & Evidence', col: 2, row: 0 },
-        { id: 'graph', label: 'Asset Graph', sublabel: 'Force-Directed Coverage', col: 3, row: 0, tone: 'gold' },
+        { id: 'trigger', label: 'Noir App / Scope', sublabel: 'Voice or Web Target', col: 0, row: 0, tone: 'gold' },
+        { id: 'llm', label: 'LLM Security Core', sublabel: 'Vibe-Code Audit', col: 1, row: 0, tone: 'ok' },
+        { id: 'go', label: 'Go Scan Engine', sublabel: 'ARTEX Guard & Probes', col: 2, row: 0, tone: 'info' },
+        { id: 'graph', label: 'Coverage Graph', sublabel: 'Next.js ID/EN UI', col: 3, row: 0, tone: 'gold' },
+        { id: 'pg', label: 'PostgreSQL', sublabel: 'Findings & Evidence', col: 2, row: 1, tone: 'default' },
       ],
       edges: [
-        { from: 'ui', to: 'go' },
-        { from: 'go', to: 'pg' },
-        { from: 'pg', to: 'graph' },
-      ],
-    },
-  },
-  {
-    index: '08',
-    slug: 'collab-ollama',
-    name: 'Colab-Ollama Qwen3.8-27B',
-    domain: 'ml-infra',
-    status: 'local-rd',
-    isLocalOnly: true,
-    roleNote: {
-      en: 'Author & Infra Prototype (local private notebooks)',
-      id: 'Penulis & Prototipe Infra (notebook lokal privat)',
-    },
-    tagline: {
-      en: 'Cloud GPU notebook pipeline running Qwen3.8-27B via Ollama and Ngrok tunnel',
-      id: 'Pipeline notebook GPU cloud untuk menjalankan model Qwen3.8-27B lewat Ollama dan Ngrok',
-    },
-    summary: {
-      en: 'Reproducible Google Colab notebooks pairing Ollama model serving (Qwen3.8-27B full and Q2 quantized variants) with Ngrok tunneling for remote API prototyping.',
-      id: 'Notebook Google Colab untuk menjalankan model Qwen3.8-27B (varian full dan kuantisasi Q2) via Ollama serta mengekspos endpoint lewat Ngrok untuk prototyping.',
-    },
-    problem: {
-      en: 'Local workstation hardware cannot load 27B-parameter open-weights models quickly during early agent experiments.',
-      id: 'Perangkat lokal memiliki keterbatasan VRAM untuk memuat model open-weights 27B secara cepat saat eksperimen awal.',
-    },
-    solution: {
-      en: 'Packaged notebook bootstrap flows for both Q2 quantized and standard Qwen3.8-27B builds on Colab GPUs exposed securely via Ngrok.',
-      id: 'Menyusun alur bootstrap notebook untuk varian Q2 dan standar Qwen3.8-27B di GPU Colab yang diekspos melalui tunnel Ngrok.',
-    },
-    decisions: {
-      en: [
-        'Provided separate notebooks for standard and Q2 quantized builds to match available Colab GPU memory.',
-        'Exposed standard Ollama HTTP endpoints over Ngrok so local scripts and agents can query cloud weights.',
-        'Kept setup notebooks lightweight and focused strictly on rapid R&D prototyping.',
-      ],
-      id: [
-        'Memisahkan notebook untuk build standar dan kuantisasi Q2 agar sesuai kapasitas VRAM GPU Colab.',
-        'Mengekspos endpoint HTTP Ollama lewat Ngrok agar skrip lokal dapat mengakses inferensi cloud.',
-        'Menjaga struktur notebook tetap ringkas khusus untuk kebutuhan eksperimen cepat.',
-      ],
-    },
-    stack: ['Jupyter', 'Google Colab', 'Ollama', 'Ngrok', 'Qwen3.8-27B'],
-    links: [],
-    graph: {
-      cols: 4,
-      rows: 1,
-      nodes: [
-        { id: 'nb', label: 'Colab Notebook', sublabel: 'GPU Bootstrap', col: 0, row: 0 },
-        { id: 'ollama', label: 'Ollama Runtime', sublabel: 'Qwen3.8-27B Q2/Full', col: 1, row: 0, tone: 'ok' },
-        { id: 'ngrok', label: 'Ngrok Tunnel', sublabel: 'HTTPS Endpoint', col: 2, row: 0, tone: 'info' },
-        { id: 'client', label: 'Local Client', sublabel: 'Agent Prototyping', col: 3, row: 0, tone: 'gold' },
-      ],
-      edges: [
-        { from: 'nb', to: 'ollama' },
-        { from: 'ollama', to: 'ngrok' },
-        { from: 'ngrok', to: 'client' },
+        { from: 'trigger', to: 'llm' },
+        { from: 'llm', to: 'go' },
+        { from: 'go', to: 'pg', bidirectional: true },
+        { from: 'go', to: 'graph' },
       ],
     },
   },
@@ -521,58 +439,88 @@ export const PROJECTS: readonly ProjectDossier[] = [
 
 export const DOMAIN_COUNTS: Record<DomainKey, number> = {
   all: PROJECTS.length,
-  agents: PROJECTS.filter((p) => p.domain === 'agents').length,
-  'voice-media': PROJECTS.filter((p) => p.domain === 'voice-media').length,
-  'ml-infra': PROJECTS.filter((p) => p.domain === 'ml-infra').length,
+  hub: PROJECTS.filter((p) => p.domain === 'hub').length,
+  controlled: PROJECTS.filter((p) => p.domain === 'controlled').length,
 };
 
 export const CAPABILITY_PILLARS: readonly CapabilityPillar[] = [
   {
-    id: 'multi-agent',
+    id: 'voice-hub',
     title: {
-      en: 'Multi-Agent Orchestration & Memory',
-      id: 'Orkestrasi Multi-Agent & Memori',
+      en: 'Voice Control Hub & Local Obsidian Memory',
+      id: 'Pusat Kendali Suara & Memori Lokal Obsidian',
     },
     description: {
-      en: 'Role-isolated agent workflows, natural-language task dispatching, and persistent SQLite or Obsidian vault memory across sessions.',
-      id: 'Alur kerja agent terisolasi per peran, dispatcher perintah bahasa natural, serta memori persisten di SQLite maupun vault Obsidian lintas sesi.',
-    },
-    projectSlugs: ['kantor-ai', 'otnay-agent', 'obsidian-vault'],
-  },
-  {
-    id: 'voice-realtime',
-    title: {
-      en: 'Voice & Real-Time Companion Runtimes',
-      id: 'Runtime Voice & Companion Real-Time',
-    },
-    description: {
-      en: 'Full voice-to-voice interaction loops combining wake-word detection, on-device STT, WebSocket state buses, and Go backends.',
-      id: 'Loop interaksi suara penuh yang memadukan deteksi wake word, STT on-device, bus WebSocket real-time, dan backend Go 24/7.',
+      en: 'Full-voice Web and Android clients backed by a 24/7 Armbian STB HG680P Go server, compounding local Obsidian memory, and home router LAN device execution.',
+      id: 'Klien suara penuh di Web dan Android dengan server Go 24/7 di Armbian STB HG680P, memori lokal Obsidian yang terus berkembang, serta kendali perangkat LAN satu router.',
     },
     projectSlugs: ['noir-app'],
   },
   {
-    id: 'code-media',
+    id: 'agency-orchestration',
     title: {
-      en: 'Code-First Media & Audio Pipelines',
-      id: 'Pipeline Media & Audio Berbasis Kode',
+      en: 'Multi-Agent Agency Orchestration',
+      id: 'Orkestrasi Agensi Multi-Agent',
     },
     description: {
-      en: 'Deterministic video rendering from typed TypeScript specs using Remotion, automated voiceover alignment, loudness mastering, and multi-platform publishing.',
-      id: 'Rendering video deterministik dari spec TypeScript memakai Remotion, sinkronisasi voiceover otomatis, loudness mastering, dan publikasi multi-platform.',
+      en: 'Organizing 180+ specialist agents across engineering, marketing, and analytical roles under an LLM dispatcher with live 3D Three.js and PixiJS runtime visualization.',
+      id: 'Mengelola 180+ agent spesialis dari engineer, marketing, hingga analyst di bawah dispatcher LLM dengan visualisasi runtime 3D Three.js dan PixiJS.',
+    },
+    projectSlugs: ['kantor-ai'],
+  },
+  {
+    id: 'creator-pipeline',
+    title: {
+      en: 'Code-First Creator Media Engine',
+      id: 'Engine Media Kreator Berbasis Kode',
+    },
+    description: {
+      en: 'Combining script composition, voiceover alignment, loudness mastering, and an LLM architect inside typed Remotion video specs controllable from Noir App.',
+      id: 'Menyatukan penyusunan naskah, sinkronisasi voiceover, loudness mastering, dan arsitek LLM dalam spec video Remotion yang bisa dipicu dari Noir App.',
     },
     projectSlugs: ['noirstudio-content-engine'],
   },
   {
-    id: 'ml-infra',
+    id: 'security-pentesting',
     title: {
-      en: 'Applied ML & Self-Hosted LLM Infra',
-      id: 'Applied ML & Infrastruktur LLM Mandiri',
+      en: 'LLM Penetration Testing & Bug Bounty Tooling',
+      id: 'Penetration Testing LLM & Tooling Bug Bounty',
     },
     description: {
-      en: 'Quantitative signal gatekeeping with scikit-learn on XAUUSD data, cloud GPU LLM serving via Ollama, and bilingual full-stack security tooling adaptation.',
-      id: 'Penyaringan sinyal trading kuantitatif dengan scikit-learn pada data XAUUSD, serving LLM GPU via Ollama, serta adaptasi sistem keamanan full-stack bilingual.',
+      en: 'Targeting vulnerability patterns common in vibe-coded websites by pairing an LLM reasoning core with ARTEX Go scanning, PostgreSQL evidence logs, and bilingual ID/EN reporting.',
+      id: 'Mendeteksi kerentanan umum pada website hasil vibe coding dengan memadukan penalaran LLM, scanner Go berbasis ARTEX, log bukti PostgreSQL, dan UI bilingual ID/EN.',
     },
-    projectSlugs: ['trading-ai', 'collab-ollama', 'noirskala'],
+    projectSlugs: ['noirskala'],
   },
 ];
+
+export const ECOSYSTEM_TRADEOFFS: EcosystemTradeoff = {
+  strengths: {
+    en: [
+      'Single voice control plane: one spoken command in Noir App reaches home router LAN devices and triggers Kantor AI, Noir Studio Content Engine, or Noirskala without switching interfaces.',
+      'Local, inspectable Obsidian memory: conversation context stays on local disk in Markdown, keeping data transparent, private, and reusable across sessions without repeating setup.',
+      'Low-cost 24/7 Armbian STB hosting: running noir-brain on an STB HG680P removes recurring cloud VPS fees while keeping direct access to the local router subnet.',
+      'Domain-isolated engines: separating voice control, 180+ agency specialists, creator media, and pentesting prevents tool collisions and bloated single prompts.',
+    ],
+    id: [
+      'Satu pusat kendali suara: satu perintah suara lewat Noir App menjangkau perangkat LAN rumah sekaligus memicu Kantor AI, Noir Studio Content Engine, dan Noirskala tanpa pindah aplikasi.',
+      'Memori lokal Obsidian yang transparan: seluruh riwayat dan konteks tersimpan di mesin lokal dalam format Markdown sehingga aman, mudah diaudit, dan tidak perlu mengulang konteks.',
+      'Self-hosting 24/7 hemat biaya: menjalankan noir-brain di Armbian STB HG680P menghilangkan biaya sewa VPS rutin dan memberi akses langsung ke jaringan router rumah.',
+      'Pemisahan domain per engine: memisahkan kontrol suara, agensi 180+ spesialis, pipeline konten, dan pentesting mencegah tabrakan tool maupun prompt yang terlalu gemuk.',
+    ],
+  },
+  limitations: {
+    en: [
+      'LAN and homeserver uptime dependency: local device control and Obsidian memory require the HG680P STB and home router to stay online; remote access outside the house requires a VPN or tunnel.',
+      'ARM STB compute limits: the HG680P runs orchestration and state servers cleanly, not heavy local LLM weights, so reasoning still relies on external LLM endpoints or separate GPU machines.',
+      'Token cost, latency, and model reliability: multi-agent agency workflows, long-form script generation, and security probing remain bounded by external LLM quotas and response latency.',
+      'Cross-system maintenance overhead: keeping Noir App tool schemas synchronized across three distinct controlled engines adds integration upkeep whenever an API changes.',
+    ],
+    id: [
+      'Ketergantungan jaringan LAN dan uptime STB: kendali perangkat lokal serta akses memori Obsidian mensyaratkan STB HG680P dan router rumah aktif; akses dari luar rumah butuh VPN atau tunnel.',
+      'Keterbatasan komputasi ARM STB: HG680P ideal untuk server dan orkestrasi ringan, bukan memuat bobot LLM besar secara lokal, sehingga penalaran tetap bergantung pada endpoint LLM eksternal atau node GPU lain.',
+      'Biaya token, latensi, dan kestabilan LLM: koordinasi 180+ agent, pembuatan naskah panjang, dan pemindaian keamanan bergantung pada kuota serta respons model LLM.',
+      'Beban sinkronisasi lintas sistem: perubahan skema perintah atau API pada salah satu engine harus ikut diselaraskan dengan tool bridge di Noir App.',
+    ],
+  },
+};

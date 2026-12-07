@@ -80,12 +80,12 @@ describe('useDossierHash', () => {
     expect(result.current.activeProject).toBeNull();
   });
 
-  it('flags unknown #project/<slug> hashes cleanly and resets on dismiss', () => {
-    window.location.hash = '#project/does-not-exist';
+  it('flags unknown or retired #project/<slug> hashes cleanly and resets on dismiss', () => {
+    window.location.hash = '#project/otnay-agent';
     const { result } = renderHook(() => useDossierHash(PROJECTS));
 
     expect(result.current.activeProject).toBeNull();
-    expect(result.current.invalidSlug).toBe('does-not-exist');
+    expect(result.current.invalidSlug).toBe('otnay-agent');
 
     act(() => {
       result.current.dismissInvalidSlug();
@@ -103,11 +103,11 @@ describe('useDossierHash', () => {
     expect(result.current.invalidSlug).toBeNull();
 
     act(() => {
-      window.location.hash = '#project/otnay-agent';
+      window.location.hash = '#project/noirskala';
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
 
-    expect(result.current.activeProject?.slug).toBe('otnay-agent');
+    expect(result.current.activeProject?.slug).toBe('noirskala');
     expect(result.current.invalidSlug).toBeNull();
   });
 
